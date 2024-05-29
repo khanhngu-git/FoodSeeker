@@ -6,16 +6,16 @@
 
 body {
    font-family: Arial;
-   padding: 10px;
-   background: #f1f1f1;
+   margin: 0px;
+   padding: 0px;
 }
 
 /* Header (div) formatting */
 .header {
    padding: 10px;
    text-align: center;
-   background-color: #cccccc;
-   color: #000000;
+   background-color: #50C878;
+   color: #ffffff;
 }
 
 .header h1 {
@@ -32,14 +32,14 @@ img.top-image {
 /* Style the top navigation bar */
 .topnav {
    overflow: hidden;
-   background-color: #333;
+   background-color: #ffffff;
  }
  
  /* Style the topnav links */
  .topnav a {
-   float: left;
+   float:left;
    display: block;
-   color: #f2f2f2;
+   color: #40826D;
    text-align: center;
    padding: 14px 16px;
    text-decoration: none;
@@ -53,8 +53,15 @@ img.top-image {
  
  /* Style the content */
  .content {
-   background-color: #ddd;
-   padding: 10px;
+   background-color: #50C878;
+   color: #ffffff;
+   padding: 450px;
+ }
+
+ .opening-text {
+   text-align: center;
+   font-size: 48px;
+   font-weight: bold;
  }
  
  /* Style the footer */
