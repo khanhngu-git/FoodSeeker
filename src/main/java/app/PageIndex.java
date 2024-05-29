@@ -34,7 +34,7 @@ public class PageIndex implements Handler {
 
         // Add some Header information
         html = html + "<head>" + 
-               "<title>Homepage</title>";
+               "<title>Landing Page</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
@@ -56,37 +56,13 @@ public class PageIndex implements Handler {
             </div>
         """;
 
-        // Add header content block
-        html = html + """
-            <div class='header'>
-                <h1>
-                    <img src='logo.png' class='top-image' alt='RMIT logo' height='75'>
-                    Homepage
-                </h1>
-            </div>
-        """;
-
         // Add Div for page Content
         html = html + "<div class='content'>";
 
         // Add HTML for the page content
         html = html + """
-            <p>Homepage content</p>
+            <p class="opening-text"> [Percentage] of Food in [Year] was Wasted Worldwide in [commodity]. </p>
             """;
-
-        // Get the ArrayList of Strings of all countries
-        ArrayList<String> countryNames = getAllCountries();
-
-        // Add HTML for the country list
-        html = html + "<h1>All Countries in the food loss database</h1>" + "<ul>";
-
-        // Finally we can print out all of the countries
-        for (String name : countryNames) {
-            html = html + "<li>" + name + "</li>";
-        }
-
-        // Finish the List HTML
-        html = html + "</ul>";
 
         // Close Content div
         html = html + "</div>";
