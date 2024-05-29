@@ -64,6 +64,16 @@ public class PageIndex implements Handler {
             <p class="opening-text"> [Percentage] of Food in [Year] was Wasted Worldwide in [commodity]. </p>
             """;
 
+        html = html + "<div class='search-container'>";
+
+        html = html + """
+            <form action="/search" method="GET">
+                <input type="search" name="query" placeholder="Search (Country, Year, Commodity)...">
+            </form>
+                """;
+        
+        html = html + "</div>";
+        
         // Close Content div
         html = html + "</div>";
 
