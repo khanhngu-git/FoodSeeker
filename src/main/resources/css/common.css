@@ -31,6 +31,9 @@ img.top-image {
 /* CSS Layout from W3Schools: https://www.w3schools.com/css/css_templates.asp */
 /* Style the top navigation bar */
 .topnav {
+   display: flex;
+   justify-content: center;
+   align-items: center;
    overflow: hidden;
    background-color: #ffffff;
  }
@@ -41,7 +44,7 @@ img.top-image {
    display: block;
    color: #40826D;
    text-align: center;
-   padding: 30px 60px;
+   padding: 20px 34px;
    text-decoration: none;
  }
  

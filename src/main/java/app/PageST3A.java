@@ -47,12 +47,13 @@ public class PageST3A implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/'>Homepage</a>
-                <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Sub Task 2.A</a>
-                <a href='page2B.html'>Sub Task 2.B</a>
-                <a href='page3A.html'>Sub Task 3.A</a>
-                <a href='page3B.html'>Sub Task 3.B</a>
+                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='mission.html'>ABOUT US</a>
+                <a href='page2A.html'>JOIN US</a>
+                <a href='page2B.html'>FOOD LOSS</a>
+                <a href='page3A.html'>SIMILARITIES</a>
+                <a href='page3B.html'>FOOD LOSS RATIO</a>
+                <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
             </div>
         """;
 
