@@ -47,7 +47,7 @@ public class PageMission implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='pageindex.html'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
                 <a href='mission.html'>ABOUT US</a>
                 <a href='page2A.html'>JOIN US </a>
                 <a href='page2B.html'>FOOD LOSS </a>
