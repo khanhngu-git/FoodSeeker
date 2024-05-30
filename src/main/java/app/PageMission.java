@@ -34,7 +34,7 @@ public class PageMission implements Handler {
 
         // Add some Head information
         html = html + "<head>" + 
-               "<title>Our Mission</title>";
+               "<title>About Us</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
@@ -47,12 +47,13 @@ public class PageMission implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='pageindex.html'>WEBSITE LOGO NAME / BRAND</a>
                 <a href='mission.html'>ABOUT US</a>
-                <a href='page2A.html'>JOIN US</a>
-                <a href='page2B.html'>FOOD LOSS</a>
-                <a href='page3A.html'>SIMILARITIES</a>
-                <a href='page3B.html'>FOOD LOSS RATIO</a>
+                <a href='page2A.html'>JOIN US </a>
+                <a href='page2B.html'>FOOD LOSS </a>
+                <a href='page3A.html'>SIMILARITIES </a>
+                <a href='page3B.html'>FOOD LOSS RATIO </a>
+                <a href='page3B.html'>NEED HELP?</a>
                 <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
             </div>
         """;
@@ -60,7 +61,7 @@ public class PageMission implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Our Mission</h1>
+                <h1>About Us</h1>
             </div>
         """;
 
@@ -70,6 +71,19 @@ public class PageMission implements Handler {
         // Add HTML for the page content
         html = html + """
             <p>Mission page content</p>
+            <div class="row">
+                <div class="column">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. </p>
+                </div>
+                <div class="column">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. </p>
+                </div>
+                <div class="column">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. </p>
+                    </div>
             """;
 
         // This example uses JDBC to lookup the countries
