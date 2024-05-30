@@ -5,7 +5,7 @@
 }
 
 body {
-   font-family: Arial;
+   font-family: Lato, Helvetica, sans-serif;
    margin: 0px;
    padding: 0px;
 }
@@ -14,7 +14,7 @@ body {
 .header {
    padding: 10px;
    text-align: center;
-   background-color: #50C878;
+   background-color: #50c878;
    color: #ffffff;
 }
 
@@ -43,7 +43,7 @@ img.top-image {
    float:left;
    display: block;
    color: #40826D;
-   text-align: center;
+   text-align: left;
    padding: 20px 34px;
    text-decoration: none;
  }
@@ -56,10 +56,21 @@ img.top-image {
  
  /* Style the content */
  .content {
-   background-color: #50C878;
+   background-color: #50c878;
    color: #ffffff;
    padding: 300;
  }
+
+ .column {
+  float: left;
+  width: 33.33%;
+}
+
+ .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
 
  .opening-text {
    text-align: center;
