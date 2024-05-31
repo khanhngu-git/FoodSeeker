@@ -65,22 +65,23 @@ public class PageMission implements Handler {
             </div>
         """;
 
-        // Add Div for page Content
-        html = html + "<div class='content'>";
-
         // Add HTML for the page content
         html = html + """
             <p>Mission page content</p>
             <div class="row">
                 <div class="column">
+                <img src="960x0.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. </p>
                 </div>
                 <div class="column">
+                <img src="31562588333_0ea7ebd778_o-683x416.jpg" alt="Grocery Cart" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. </p>
                 </div>
                 <div class="column">
+                <img src="Alex-Makes-Meal-Food-Charity-Donations-Melbourne-Victoria+10.jpg" alt="Charity People" 
+                class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. </p>
                     </div>
