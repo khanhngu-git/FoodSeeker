@@ -30,7 +30,8 @@ img.top-image {
 /* CSS Layout from W3Schools: https://www.w3schools.com/css/css_templates.asp */
 /* Style the top navigation bar */
 .topnav {
-   display: flex;
+   position: fixed;
+   width: 100%;
    justify-content: center;
    align-items: center;
    overflow: hidden;
