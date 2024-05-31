@@ -72,6 +72,13 @@ img.top-image {
   clear: both;
 }
 
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
  .opening-text {
    text-align: center;
    font-size: 48px;
