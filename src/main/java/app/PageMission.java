@@ -61,7 +61,8 @@ public class PageMission implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>About Us</h1>
+            <img src="images.png" align='left'>
+                <h1>GET TO KNOW US</h1>
             </div>
         """;
 
@@ -71,17 +72,23 @@ public class PageMission implements Handler {
                 <div class="column">
                 <img src="960x0.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua.</p>
                 </div>
                 <div class="column">
                 <img src="31562588333_0ea7ebd778_o-683x416.jpg" alt="Grocery Cart" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. </p>
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua.</p>
                 </div>
                 <div class="column">
                 <img src="Alex-Makes-Meal-Food-Charity-Donations-Melbourne-Victoria+10.jpg" alt="Charity People" 
                 class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
+                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. </p>
                     </div>
             """;
@@ -92,14 +99,6 @@ public class PageMission implements Handler {
         // Next we will ask this *class* for the Countries
         ArrayList<Country> countries = jdbc.getAllCountries();
 
-        // Add HTML for the countries list
-        html = html + "<h1>All Countries in the foodloss database (using JDBC Connection)</h1>" + "<ul>";
-
-        // Finally we can print out all of the Countries
-        for (Country country : countries) {
-            html = html + "<li>" + country.getM49Code()
-                        + " - " + country.getName() + "</li>";
-        }
 
         // Finish the List HTML
         html = html + "</ul>";
