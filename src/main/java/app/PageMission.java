@@ -53,7 +53,7 @@ public class PageMission implements Handler {
                 <a href='page2B.html'>FOOD LOSS </a>
                 <a href='page3A.html'>SIMILARITIES </a>
                 <a href='page3B.html'>FOOD LOSS RATIO </a>
-                <a href='page3B.html'>NEED HELP?</a>
+                <a href=' '>NEED HELP?</a>
                 <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
             </div>
         """;
@@ -61,8 +61,9 @@ public class PageMission implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-            <img src="images.png" align='left'>
+            <img src="logo.png" align='left'>
                 <h1>GET TO KNOW US</h1>
+                <h2>Website quote </h2>
             </div>
         """;
 

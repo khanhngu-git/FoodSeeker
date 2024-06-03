@@ -53,7 +53,7 @@ public class PageST3B implements Handler {
                 <a href='page2B.html'>FOOD LOSS</a>
                 <a href='page3A.html'>SIMILARITIES</a>
                 <a href='page3B.html'>FOOD LOSS RATIO</a>
-                <a href='page3B.html'>NEED HELP?</a>
+                <a href=' '>NEED HELP?</a>
                 <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
             </div>
         """;
