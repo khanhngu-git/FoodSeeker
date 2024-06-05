@@ -148,6 +148,26 @@ public class FoodProcessCSV {
                   ")";
          System.out.println("Executing: \n" + query);
          statement.execute(query);
+
+         query =  "CREATE TABLE FoodLoss (" + "\n" +
+                  "      m49Code             TEXT NOT NULL," + "\n" +
+                  "      countryName         TEXT NOT NULL," + "\n" +
+                  "      region              TEXT NOT NULL," + "\n" +
+                  "      cpc_code            TEXT NOT NULL," + "\n" +
+                  "      commodity           TEXT NOT NULL," + "\n" +
+                  "      year                INTEGER NOT NULL," + "\n" +
+                  "      loss_percentage     INTEGER NOT NULL," + "\n" +
+                  "      activity            TEXT NOT NULL," + "\n" +
+                  "      food_supply_stage   TEXT NOT NULL," + "\n" +
+                  "      cause_of_loss       TEXT NOT NULL," + "\n" +
+                  "      FOREIGN KEY (m49Code)      REFERENCES  Country (m49Code)" + "\n" +
+                  "      FOREIGN KEY (countryName)  REFERENCES  Country (countryName)" + "\n" +
+                  "      FOREIGN KEY (year)         REFERENCES  Date (year)" + "\n" +
+
+                  ")";
+         System.out.println("Executing: \n" + query);
+         statement.execute(query);
+
          System.out.println("\ndropped and recreated tables\npress enter to continue");
          System.in.read();
 
