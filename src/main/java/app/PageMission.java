@@ -71,7 +71,7 @@ public class PageMission implements Handler {
         html = html + """
             <div class="row">
                 <div class="column">
-                <img src="960x0.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
+                <img src="Food-Waste.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
