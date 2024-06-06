@@ -71,6 +71,7 @@ public class PageMission implements Handler {
         html = html + """
             <div class="row">
                 <div class="column">
+                <h3>Our Purpose</h3>
                 <img src="Food-Waste.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
@@ -78,6 +79,7 @@ public class PageMission implements Handler {
                     et dolore magna aliqua.</p>
                 </div>
                 <div class="column">
+                <h3>Our Personas</h3>
                 <img src="31562588333_0ea7ebd778_o-683x416.jpg" alt="Grocery Cart" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
@@ -85,6 +87,7 @@ public class PageMission implements Handler {
                     et dolore magna aliqua.</p>
                 </div>
                 <div class="column">
+                <h3>Our Members</h3>
                 <img src="Alex-Makes-Meal-Food-Charity-Donations-Melbourne-Victoria+10.jpg" alt="Charity People" 
                 class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
