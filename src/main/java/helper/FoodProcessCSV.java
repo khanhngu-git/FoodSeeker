@@ -353,7 +353,6 @@ public class FoodProcessCSV {
       // JDBC Database Object
       Connection connection = null;
       PreparedStatement statement = null;
-      HashMap<String, String> countries = new HashMap<String, String>();
       BufferedReader reader = null;
       String line;
 
@@ -389,13 +388,9 @@ public class FoodProcessCSV {
             String foodSupplyStage = splitline[CountryFields.SUPPLYSTAGE];
             String causeOfLoss = splitline[CountryFields.LOSSCAUSE];
 
-            // Note: the rest of the attributes are not used, but you can copy this method 
-            // and modify to load appropriate attributes into your other tables using insert statements
-            
-            // // remove double quotes from commodity
-
             // Create Insert Statement
             String myStatement = " INSERT INTO FOODLOSS (m49Code, countryName, region, cpc_code, commodity, year, loss_percentage, activity, food_supply_stage, cause_of_loss) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            
             statement= connection.prepareStatement(myStatement );
             statement.setString(1, m49Code);
             statement.setString(2, countryName);
