@@ -72,6 +72,8 @@ public class FoodProcessCSV {
        loadCountries();
 
 
+       loadFoodLoss();
+
       // read foodloss csv and check for matching country code and class codes in created tables
       // verifies the loaded data
       // you can also copy this to insert records after a lookup into your other tables
@@ -331,6 +333,87 @@ public class FoodProcessCSV {
             }
          }
          System.out.println("\ninserted all countries\npress enter to continue");
+         System.in.read();
+
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+      finally {
+         if(reader!=null) {
+            try{
+            reader.close();
+            } catch (Exception e) {
+               e.printStackTrace();
+            }
+         }
+      }
+   }
+
+   public static void loadFoodLoss() {
+      // JDBC Database Object
+      Connection connection = null;
+      PreparedStatement statement = null;
+      HashMap<String, String> countries = new HashMap<String, String>();
+      BufferedReader reader = null;
+      String line;
+
+      // We need some error handling.
+      try {
+         // Open A CSV File to process, one line at a time
+         // CHANGE THIS to process a different file
+         reader = new BufferedReader(new FileReader(FOOD_CSV_FILE));
+
+         // Read the first line of "headings"
+         String header = reader.readLine();
+         System.out.println("Heading row" + header + "\n");
+
+         // Setup JDBC
+         // Connect to JDBC database
+         connection = DriverManager.getConnection(DATABASE);
+
+         //read CSV file line by line, stop if not more lines
+         while ((line = reader.readLine())!=null) {
+
+            // split the line up by commas (ignoring commas within quoted fields)
+            String[] splitline = line.split(",(?=([^\"]*\"[^\"]*\")*[^\"]*$)", -1);
+
+            // Get all of the columns in order
+            String m49Code = splitline[CountryFields.M49CODE];
+            String countryName = splitline[CountryFields.COUNTRYNAME];
+            String regionName = splitline[CountryFields.REGIONAME];
+            String cpcCode = splitline[CountryFields.CPCCODE];
+            String commodity = splitline[CountryFields.COMMODITY].replaceAll("^\"|\"$", "");
+            String year = splitline[CountryFields.YEAR];
+            String lossPercentage = splitline[CountryFields.LOSSPERCENT];
+            String activity = splitline[CountryFields.ACTIVITY];
+            String foodSupplyStage = splitline[CountryFields.SUPPLYSTAGE];
+            String causeOfLoss = splitline[CountryFields.LOSSCAUSE];
+
+            // Note: the rest of the attributes are not used, but you can copy this method 
+            // and modify to load appropriate attributes into your other tables using insert statements
+            
+            // // remove double quotes from commodity
+
+            if(!m49Code.equals("")){
+               //doesn't exists - insert it
+               // Create Insert Statement
+               String myStatement = " INSERT INTO FOODLOSS (m49Code, countryName, region, cpc_code, commodity, year, loss_percentage, activity, food_supply_stage, cause_of_loss) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+               statement= connection.prepareStatement(myStatement );
+               statement.setString(1, m49Code);
+               statement.setString(2, countryName);
+               statement.setString(3, regionName);
+               statement.setString(4, cpcCode);
+               statement.setString(5, commodity);
+               statement.setString(6, year);
+               statement.setString(7, lossPercentage);
+               statement.setString(8, activity);
+               statement.setString(9, foodSupplyStage);
+               statement.setString(10, causeOfLoss);
+               System.out.println(statement.toString());
+               statement.executeUpdate();
+            }
+         }
+         System.out.println("\ninserted all foodloss\npress enter to continue");
          System.in.read();
 
       } catch (Exception e) {
