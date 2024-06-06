@@ -394,24 +394,22 @@ public class FoodProcessCSV {
             
             // // remove double quotes from commodity
 
-            if(!m49Code.equals("")){
-               //doesn't exists - insert it
-               // Create Insert Statement
-               String myStatement = " INSERT INTO FOODLOSS (m49Code, countryName, region, cpc_code, commodity, year, loss_percentage, activity, food_supply_stage, cause_of_loss) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-               statement= connection.prepareStatement(myStatement );
-               statement.setString(1, m49Code);
-               statement.setString(2, countryName);
-               statement.setString(3, regionName);
-               statement.setString(4, cpcCode);
-               statement.setString(5, commodity);
-               statement.setString(6, year);
-               statement.setString(7, lossPercentage);
-               statement.setString(8, activity);
-               statement.setString(9, foodSupplyStage);
-               statement.setString(10, causeOfLoss);
-               System.out.println(statement.toString());
-               statement.executeUpdate();
-            }
+            // Create Insert Statement
+            String myStatement = " INSERT INTO FOODLOSS (m49Code, countryName, region, cpc_code, commodity, year, loss_percentage, activity, food_supply_stage, cause_of_loss) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            statement= connection.prepareStatement(myStatement );
+            statement.setString(1, m49Code);
+            statement.setString(2, countryName);
+            statement.setString(3, regionName);
+            statement.setString(4, cpcCode);
+            statement.setString(5, commodity);
+            statement.setString(6, year);
+            statement.setString(7, lossPercentage);
+            statement.setString(8, activity);
+            statement.setString(9, foodSupplyStage);
+            statement.setString(10, causeOfLoss);
+            System.out.println(statement.toString());
+            statement.executeUpdate();
+            
          }
          System.out.println("\ninserted all foodloss\npress enter to continue");
          System.in.read();
