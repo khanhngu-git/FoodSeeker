@@ -60,11 +60,26 @@ public class PageIndex implements Handler {
 
         // Add Div for page Content
         html = html + "<div class='content'>";
+        
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> food = jdbc.getHighestPercent();
+        String country = "";
+        String year = "";
+        String lossPercentage = "";
+        String commodity = "";
 
+
+        for (FoodLoss foodData : food) {
+            country = foodData.country;
+            year = foodData.year;
+            lossPercentage = foodData.loss_percentage;
+            commodity = foodData.commodity;
+        }
         // Add HTML for the page content
+        
         html = html + """
-            <p class="opening-text"> [Percentage] of Food in [Year] was Wasted Worldwide in [commodity]. </p>
-            """;
+            <p class="opening-text">  In """ + " " + year + ", " + country +
+             " had the highest loss rate in " + commodity + " at " + lossPercentage + "%</p>";
 
         html = html + "<div class='search-container'>";
 

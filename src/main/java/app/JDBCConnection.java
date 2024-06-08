@@ -108,17 +108,11 @@ public class JDBCConnection {
             // Get Result
             ResultSet results = statement.executeQuery(query);
             
-            String countryName = results.getString("countryName");
-            String year = results.getString("year");
-            String loss_percentage = results.getString("loss_percentage");
-            String commodity = results.getString("commodity");
-
             FoodLoss food = new FoodLoss();
-            food.setCountry(countryName);
-            food.setYear(year);
-            food.setLossPercentage(loss_percentage);
-            food.setcommodity(commodity);
-
+            food.country = results.getString("countryName");
+            food.year = results.getString("year");
+            food.loss_percentage = results.getString("loss_percentage");
+            food.commodity = results.getString("commodity");
             foodLoss.add(food);
 
             // Close the statement because we are done with it

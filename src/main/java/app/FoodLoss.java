@@ -1,16 +1,16 @@
 package app;
 
 public class FoodLoss {
-    private String m49Code;
-    private String country;
-    private String region;
-    private String cpc_code;
-    private String commodity;
-    private String year;
-    private String loss_percentage;
-    private String activity;
-    private String food_supply_stage;
-    private String cause_of_loss;
+    public String m49Code;
+    public String country;
+    public String region;
+    public String cpc_code;
+    public String commodity;
+    public String year;
+    public String loss_percentage;
+    public String activity;
+    public String food_supply_stage;
+    public String cause_of_loss;
 
     public FoodLoss() {}
 
