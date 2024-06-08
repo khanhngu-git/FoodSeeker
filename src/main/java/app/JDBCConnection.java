@@ -89,5 +89,54 @@ public class JDBCConnection {
         return countries;
     }
 
-    // TODO: Add your required methods here
+    public ArrayList<FoodLoss> getHighestPercent() {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT countryName, year, loss_percentage, commodity FROM FoodLoss ORDER BY loss_percentage DESC;";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            String countryName = results.getString("countryName");
+            String year = results.getString("year");
+            String loss_percentage = results.getString("loss_percentage");
+            String commodity = results.getString("commodity");
+
+            FoodLoss food = new FoodLoss();
+            food.setCountry(countryName);
+            food.setYear(year);
+            food.setLossPercentage(loss_percentage);
+            food.setcommodity(commodity);
+
+            foodLoss.add(food);
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return foodLoss;
+    }
 }
