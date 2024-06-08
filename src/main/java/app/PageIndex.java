@@ -68,7 +68,6 @@ public class PageIndex implements Handler {
         String lossPercentage = "";
         String commodity = "";
 
-
         for (FoodLoss foodData : food) {
             country = foodData.country;
             year = foodData.year;
