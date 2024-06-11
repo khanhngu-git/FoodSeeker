@@ -62,31 +62,26 @@ public class PageST2B implements Handler {
         html = html + """
             <div class='header'>
                 <h1>SEARCH THE DATA</h1>
-                <h2><li>Search the database with the option of filters</li></h2>
+                <h2><li>Search the database with the option filters</li></h2>
             </div>
         """;
 
         // Add Div for page Content
-        html = html + "<div class='content'>";
-
-        // Add HTML for the page content
         html = html + """
-            <p>Subtask 2.B page content</p>
-            """;
+                <div class="grid-container">
+                    <div class="item1">Filter Menu</div>
+                    <div class="item2">Database table</div>
+                </div> 
+                """; 
 
-        // Close Content div
-        html = html + "</div>";
-
-        // Footer
+        // Finish the HTML webpage
+        html = html + "</body>" + "</html>";
+        
         html = html + """
             <div class='footer'>
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
-
-        // Finish the HTML webpage
-        html = html + "</body>" + "</html>";
-        
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
