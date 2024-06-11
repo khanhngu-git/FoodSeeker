@@ -75,7 +75,7 @@ public class PageIndex implements Handler {
         html = html + """
         <div class = "background">
             <p class="opening-text">  In """ + " " + year + ", " + country +
-            " had the highest loss rate in " + commodity + " at " + lossPercentage + "%</p>" +
+            " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
             "<div class='search-container'>" +
                 "<form action='/search' method='GET'>" +
                     "<input type='search' name='query' placeholder='Search (Country, Year, Commodity)...'>" +
