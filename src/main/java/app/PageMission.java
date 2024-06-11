@@ -54,7 +54,7 @@ public class PageMission implements Handler {
                 <a href='page3A.html'>SIMILARITIES </a>
                 <a href='page3B.html'>FOOD LOSS RATIO </a>
                 <a href=' '>NEED HELP?</a>
-                <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
+                <search-icon><img src="search-icon.png" alt="logo" width="25" height="25"></search-icon>
             </div>
         """;
 

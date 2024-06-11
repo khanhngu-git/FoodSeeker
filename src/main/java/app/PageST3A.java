@@ -49,12 +49,12 @@ public class PageST3A implements Handler {
             <div class='topnav'>
                 <a href='/'>WEBSITE LOGO NAME / BRAND</a>
                 <a href='mission.html'>ABOUT US</a>
-                <a href='page2A.html'>JOIN US</a>
-                <a href='page2B.html'>FOOD LOSS</a>
-                <a href='page3A.html'>SIMILARITIES</a>
-                <a href='page3B.html'>FOOD LOSS RATIO</a>
+                <a href='page2A.html'>JOIN US </a>
+                <a href='page2B.html'>FOOD LOSS </a>
+                <a href='page3A.html'>SIMILARITIES </a>
+                <a href='page3B.html'>FOOD LOSS RATIO </a>
                 <a href=' '>NEED HELP?</a>
-                <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
+                <search-icon><img src="search-icon.png" alt="logo" width="25" height="25"></search-icon>
             </div>
         """;
 
