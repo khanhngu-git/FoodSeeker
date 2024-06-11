@@ -56,10 +56,7 @@ public class PageIndex implements Handler {
                 <a href=' '>NEED HELP?</a>
                 <a><img src="search-icon.png" alt="logo" width="25" height="25"></a>
             </div>
-        """;
-
-        // Add Div for page Content
-        html = html + "<div class='content'>";
+        """;     
         
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<FoodLoss> food = jdbc.getHighestPercent();
@@ -75,23 +72,17 @@ public class PageIndex implements Handler {
             commodity = foodData.commodity;
         }
         // Add HTML for the page content
-        
         html = html + """
+        <div class = "background">
             <p class="opening-text">  In """ + " " + year + ", " + country +
-             " had the highest loss rate in " + commodity + " at " + lossPercentage + "%</p>";
-
-        html = html + "<div class='search-container'>";
-
-        html = html + """
-            <form action="/search" method="GET">
-                <input type="search" name="query" placeholder="Search (Country, Year, Commodity)...">
-            </form>
-                """;
-        
-        html = html + "</div>";
-        
-        // Close Content div
-        html = html + "</div>";
+            " had the highest loss rate in " + commodity + " at " + lossPercentage + "%</p>" +
+            "<div class='search-container'>" +
+                "<form action='/search' method='GET'>" +
+                    "<input type='search' name='query' placeholder='Search (Country, Year, Commodity)...'>" +
+                "</form>" +
+            "</div>" +
+            "</p>" +
+        "</div>";
 
         // Footer
         html = html + """

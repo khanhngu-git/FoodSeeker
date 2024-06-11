@@ -66,12 +66,20 @@ img.top-image {
    background-color: #ddd;
    color: black;
  }
- 
+
+ .background {
+    background-image: url('australia_foodwaste.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100%;
+}
+
  /* Style the content */
  .content {
-   background-color: #50c878;
-   color: #ffffff;
-   padding: 300;
+  background-color: #50c878;
+  color: #ffffff;
+  padding: 300;
  }
 
  .column {
@@ -106,9 +114,11 @@ img.top-image {
 }
 
  .opening-text {
-   text-align: center;
-   font-size: 48px;
-   font-weight: bold;
+    text-align: center;
+    padding-top: 400;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
  }
  
  /* Style the footer */
