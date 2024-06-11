@@ -78,10 +78,9 @@ public class PageIndex implements Handler {
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
             "<div class='search-container'>" +
                 "<form action='/search' method='GET'>" +
-                    "<input type='search' name='query' placeholder='Search (Country, Year, Commodity)...'>" +
+                    "<input type='search' name='query' placeholder='Search the database (1966 - 2022)...'>" +
                 "</form>" +
             "</div>" +
-            "</p>" +
         "</div>";
 
         // Footer
