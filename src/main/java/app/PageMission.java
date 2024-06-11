@@ -80,11 +80,12 @@ public class PageMission implements Handler {
                 </div>
                 <div class="column">
                 <h3>Our Personas</h3>
-                <img src="31562588333_0ea7ebd778_o-683x416.jpg" alt="Grocery Cart" class="center" style="width:400px;height:300px;">
+                <img src="402913_48a67215742f44179ca2f87adf37a116~mv2.jpg" alt="Community" class="center" style="width:400px;height:300px;">
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua.</p>
+                    et dolore magna aliqua. 
+                    <a href="pagePersona.html"> Meet the Personas here!</a></p>
                 </div>
                 <div class="column">
                 <h3>Our Members</h3>
@@ -93,7 +94,8 @@ public class PageMission implements Handler {
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. </p>
+                    et dolore magna aliqua.</p> 
+                    
                     </div>
             """;
 

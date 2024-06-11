@@ -79,6 +79,11 @@ img.top-image {
   width: 33.33%;
 }
 
+.column h3 {
+  width: 450px;
+  padding-left: 45px;
+}
+
 .column p {
   width: 450px;
   padding-left: 45px;
