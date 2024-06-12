@@ -43,59 +43,59 @@ img.top-image {
 /* CSS Layout from W3Schools: https://www.w3schools.com/css/css_templates.asp */
 /* Style the top navigation bar */
 .topnav {
-   position: fixed;
-   width: 100%;
-   justify-content: center;
-   align-items: center;
-   overflow: hidden;
-   background-color: #ffffff;
- }
+  position: fixed;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #ffffff;
+}
  
  /* Style the topnav links */
- .topnav a {
-   float:left;
-   display: block;
-   color: #40826D;
-   text-align: center;
-   padding: 20px 34px;
-   text-decoration: none;
- }
+.topnav a {
+  float:left;
+  display: block;
+  color: #40826D;
+  text-align: center;
+  padding: 20px 34px;
+  text-decoration: none;
+}
 
- .topnav search-icon {
-    float:right;
-    display: block;
-    color: #40826D;
-    padding: 20px 34px;
-    text-decoration: none;
- }
+.topnav search-icon {
+  float:right;
+  display: block;
+  color: #40826D;
+  padding: 20px 34px;
+  text-decoration: none;
+}
  
  /* Change color on hover */
- .topnav a:hover {
-   background-color: #ddd;
-   color: black;
- }
-
- .topnav search-icon:hover {
+.topnav a:hover {
   background-color: #ddd;
   color: black;
 }
 
- .background {
-    background-image: url('australia_foodwaste.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    height: 100%;
+.topnav search-icon:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.background {
+  background-image: url('australia_foodwaste.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100%;
 }
 
  /* Style the content */
- .content {
+.content {
   background-color: #ffffff;
   color: #000000;
   padding: 300;
- }
+}
 
- .column {
+.column {
   float: left;
   width: 33.33%;
 }
@@ -111,7 +111,7 @@ img.top-image {
   padding-bottom: 50px;
 }
 
- .row:after {
+.row:after {
   content: "";
   display: table;
   clear: both;
@@ -126,24 +126,24 @@ img.top-image {
   width: 50%;
 }
 
- .opening-text {
-    text-align: center;
-    padding-top: 400;
-    width: 50%;
-    margin-right: auto;
-    margin-left: auto;
-    font-size: 48px;
-    font-weight: bold;
-    color: white;
+.opening-text {
+  text-align: center;
+  padding-top: 400;
+  width: 50%;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: 48px;
+  font-weight: bold;
+  color: white;
  }
  
  /* Style the footer */
- .footer {
-   background-color: #cccccc;
-   padding: 10px;
+.footer {
+  background-color: #cccccc;
+  padding: 10px;
  }
 
- .search-container {
+.search-container {
   display: flex;
   justify-content: center; /* Center the search bar */
   margin-top: 200px; /* Adjust the top margin */
@@ -163,7 +163,7 @@ img.top-image {
 .grid-container {
   display: grid;
   grid-template-areas:
-    'menu main main main main main';
+  'menu menu main main main main';
   gap: 10px;
   padding: 10px;
 }
@@ -172,4 +172,20 @@ img.top-image {
   text-align: center;
   padding: 20px 0;
   font-size: 30px;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
 }
