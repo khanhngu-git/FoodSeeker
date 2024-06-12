@@ -133,4 +133,53 @@ public class JDBCConnection {
         }
         return foodLoss;
     }
+
+    public ArrayList<FoodLoss> getFullDatabase() {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT * FROM FoodLoss;";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.m49Code = results.getString("m49Code");
+                food.country = results.getString("countryName");
+                food.cpc_code = results.getString("cpc_code");
+                food.commodity = results.getString("commodity");
+                food.year = results.getString("year");
+                food.loss_percentage = results.getString("loss_percentage");
+                food.activity = results.getString("activity");
+                foodLoss.add(food);
+            }
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return foodLoss;
+    }
 }
