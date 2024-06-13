@@ -69,13 +69,24 @@ public class PageST2A implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.A page content</p>
-            """;
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<Country> countrytList = jdbc.getAllCountries();
 
-        // Close Content div
-        html = html + "</div>";
+        html = html + """
+                <div class="grid-container">
+                    <div class="item1" style="width:100%">Filter Menu</div>
+                    <div class="item2">
+                    <table style="width:100%"><tr><th>M49Code</th><th>Country Name</th>
+                    """;
+
+                    for (Country countryData : countrytList) {
+                        html = html + "<tr><td>" + countryData.getM49Code() + "</td><td>" + countryData.getName() + "</td><td>";
+                    }
+
+         html = html + """
+                    </div>
+                        </div>
+                            """;
 
         // Footer
         html = html + """
@@ -91,6 +102,5 @@ public class PageST2A implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+        }
     }
-
-}
