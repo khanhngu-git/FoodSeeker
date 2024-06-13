@@ -96,10 +96,14 @@ public class PageMission implements Handler {
                 <h3>Our Members</h3>
                 <img src="Alex-Makes-Meal-Food-Charity-Donations-Melbourne-Victoria+10.jpg" alt="Charity People" 
                 class="center" style="width:400px;height:300px;">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua.</p> 
+                <p>Members of our team:</p> 
+                <ul>
+                    <li>Khanh Nguyen (s4090097)</li>
+                    <li>Nicole Tabije (s4084215)</li>
+                    <br>
+                    <a href="pageTeamMember.html"> Meet the Team here!</a>
+                    </ul>
+                    </p>
                     </div>
             """;
 
