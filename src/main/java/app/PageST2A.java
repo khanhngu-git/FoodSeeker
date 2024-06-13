@@ -61,7 +61,8 @@ public class PageST2A implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 2.A</h1>
+                <h1>SEARCH THE DATA</h1>
+                <h2><li>Search the database with the option filters</li></h2>
             </div>
         """;
 

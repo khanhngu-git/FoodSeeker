@@ -73,19 +73,24 @@ public class PageMission implements Handler {
                 <div class="column">
                 <h3>Our Purpose</h3>
                 <img src="Food-Waste.webp" alt="Donation Box" class="center" style="width:400px;height:300px;">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua.</p>
+                <p>The purpose of this website is to address the social challenge of food waste and loss and empower individuals with knowledge and provide 
+                access to reliable information such as statistics of food wastage from <b>1966-2022</b>. We give users the ability to filter through which 
+                information they need within our database, which gives them the ability to make informed decisions that will contribute to reduced 
+                levels of food loss and waste. They will know which sources best produce specific products that they may require for their 
+                businesses, therefore ensuring that the amount of food wasted in the process will be decreased.</p>
                 </div>
                 <div class="column">
                 <h3>Our Personas</h3>
                 <img src="402913_48a67215742f44179ca2f87adf37a116~mv2.jpg" alt="Community" class="center" style="width:400px;height:300px;">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
-                    et dolore magna aliqua. 
-                    <a href="pagePersona.html"> Meet the Personas here!</a></p>
+                <p>We have decided to focus on three main personas:
+                <ul>
+                    <li>Emma Roberts</li>
+                    <li>Serina Mae Wyn</li>
+                    <li>Muhammad Ganteng</li>
+                    <br>
+                    <a href="pagePersona.html"> Meet the Personas here!</a>
+                    </ul>
+                    </p>
                 </div>
                 <div class="column">
                 <h3>Our Members</h3>
@@ -95,7 +100,6 @@ public class PageMission implements Handler {
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 
                     et dolore magna aliqua.</p> 
-                    
                     </div>
             """;
 

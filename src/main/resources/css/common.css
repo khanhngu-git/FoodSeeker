@@ -23,6 +23,7 @@ body {
 .header h1 {
    font-size: 70px;
    font-family: 'Overpass', Helvetica, sans-serif;
+   padding-left: 100px;
 }
 
 .header h2 {
@@ -33,6 +34,8 @@ body {
 .header img {
     border-radius: 0%;
     width: 40%;
+    padding-top: 50px;
+    padding-right: 80px;
 }
 
 /* Make the logo have a rounded edge */
@@ -108,7 +111,11 @@ img.top-image {
 .column p {
   width: 450px;
   padding-left: 45px;
-  padding-bottom: 50px;
+}
+
+.column ul {
+  width: 450px;
+  padding-left: 45px;
 }
 
  .row:after {
