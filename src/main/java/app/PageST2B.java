@@ -65,24 +65,28 @@ public class PageST2B implements Handler {
                 <h2><li>Search the database with the option filters</li></h2>
             </div>
         """;
+        
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> food = jdbc.getFullDatabase();
 
         // Add Div for page Content
         html = html + """
                 <div class="grid-container">
-                    <div class="item1">Filter Menu</div>
-                    <div class="item2">Database table</div>
-                </div> 
-                """; 
+                    <div class="item1" style="width:100%">Filter Menu</div>
+                    <div class="item2">
+                    <table style="width:100%"><tr><th>M49Code</th><th>Country Name</th><th>CPC Code</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>
+                    """;
 
+                    for (FoodLoss foodData : food) {
+                        html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</th><th>" + foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + foodData.activity.replace("'", "") + "</td></tr>";
+                    }
+        html = html + """
+                    </div>
+                </div>
+                """;
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
         
-        html = html + """
-            <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
-
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
