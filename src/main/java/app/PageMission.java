@@ -110,10 +110,6 @@ public class PageMission implements Handler {
         // This example uses JDBC to lookup the countries
         JDBCConnection jdbc = new JDBCConnection();
 
-        // Next we will ask this *class* for the Countries
-        ArrayList<Country> countries = jdbc.getAllCountries();
-
-
         // Finish the List HTML
         html = html + "</ul>";
 

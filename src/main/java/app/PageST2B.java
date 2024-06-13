@@ -78,7 +78,8 @@ public class PageST2B implements Handler {
                     """;
 
                     for (FoodLoss foodData : food) {
-                        html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</th><th>" + foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + foodData.activity.replace("'", "") + "</td></tr>";
+                        html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</th><th>" + 
+                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + foodData.activity.replace("'", "") + "</td></tr>";
                     }
         html = html + """
                     </div>

@@ -70,7 +70,7 @@ public class PageST2A implements Handler {
         html = html + "<div class='content'>";
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<Country> countrytList = jdbc.getAllCountries();
+        ArrayList<Country> countryList = jdbc.getAllCountries();
 
         html = html + """
                 <div class="grid-container">
@@ -79,7 +79,7 @@ public class PageST2A implements Handler {
                     <table style="width:100%"><tr><th>M49Code</th><th>Country Name</th>
                     """;
 
-                    for (Country countryData : countrytList) {
+                    for (Country countryData : countryList) {
                         html = html + "<tr><td>" + countryData.getM49Code() + "</td><td>" + countryData.getName() + "</td><td>";
                     }
 

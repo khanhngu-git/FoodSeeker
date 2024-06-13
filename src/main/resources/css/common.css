@@ -148,6 +148,9 @@ img.top-image {
 .footer {
   background-color: #cccccc;
   padding: 10px;
+  position: static;
+  bottom: 0;
+  text-align: center;
  }
 
 .search-container {

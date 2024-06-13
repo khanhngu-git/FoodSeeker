@@ -68,13 +68,23 @@ public class PageTeamMembers implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Team Information</p>
-            """;
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<Students> studentList = jdbc.getTeamMembers();
 
-        // Close Content div
-        html = html + "</div>";
+        html = html + """
+                <div class="grid-container">
+                    <div class="item1">
+                    <table style="width:100%"><tr><th>Student Names</th><th>Student Numbers</th>
+                    """;
+
+                    for (Students studentData : studentList) {
+                        html = html + "<tr><td>" + studentData.getStudentName() + "</td><td>" + studentData.getStudentNo() + "</td></tr>";
+                    }
+
+         html = html + """
+                    </div>
+                        </div>
+                            """;      
 
         // Footer
         html = html + """
