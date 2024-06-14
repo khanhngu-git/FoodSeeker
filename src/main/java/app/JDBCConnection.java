@@ -339,11 +339,11 @@ public class JDBCConnection {
                 queries.add(query);
             }
             if (!year1.equals("") && !year2.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE year > " + year1 + " AND year < " + year2;
+                query = "SELECT * FROM FoodLoss WHERE year >= " + year1 + " AND year <= " + year2;
                 queries.add(query);
             }
             if (!percent1.equals("") && !percent2.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE loss_percentage > " + percent1 + " AND loss_percentage < " + percent2;
+                query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
                 queries.add(query);
             }
 
