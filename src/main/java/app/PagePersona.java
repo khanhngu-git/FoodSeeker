@@ -68,13 +68,23 @@ public class PagePersona implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Persona Information</p>
-            """;
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<Personas> personaList = jdbc.getPersonas();
 
-        // Close Content div
-        html = html + "</div>";
+        html = html + """
+                <div class="grid-container">
+                    <div class="item1">
+                    <table style="width:100%"><tr><th>Persona Names</th><th>Persona Unique IDs</th>
+                    """;
+
+                    for (Personas personaData : personaList) {
+                        html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td></tr>";
+                    }
+
+         html = html + """
+                    </div>
+                        </div>
+                            """;   
 
         // Footer
         html = html + """

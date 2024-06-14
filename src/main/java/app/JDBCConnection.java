@@ -238,4 +238,59 @@ public class JDBCConnection {
         return teamList;
     }
 
+    public ArrayList<Personas> getPersonas() {
+        // Create the ArrayList of Country objects to return
+        ArrayList<Personas> personaList = new ArrayList<Personas>();
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT * FROM Personas";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                int personaID     = results.getInt("personaID");
+                String name  = results.getString("Name");
+
+                // Create a Country Object
+                Personas persona = new Personas(personaID, name);
+
+                // Add the Country object to the array
+                personaList.add(persona);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return personaList;
+    }
+
 }
