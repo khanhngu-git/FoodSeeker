@@ -47,7 +47,7 @@ public class PageST2A implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
                 <a href='page2A.html'>JOIN US </a>
                 <a href='page2B.html'>FOOD LOSS </a>
@@ -65,9 +65,6 @@ public class PageST2A implements Handler {
                 <h2><li>Search the database with the option filters</li></h2>
             </div>
         """;
-
-        // Add Div for page Content
-        html = html + "<div class='content'>";
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Country> countryList = jdbc.getAllCountries();
@@ -88,7 +85,7 @@ public class PageST2A implements Handler {
                         </div>
                             """;
 
-        // Footer
+        /*// Footer
         html = html + """
             <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
@@ -97,7 +94,7 @@ public class PageST2A implements Handler {
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-        
+        */
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage

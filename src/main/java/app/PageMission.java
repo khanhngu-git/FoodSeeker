@@ -47,7 +47,7 @@ public class PageMission implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
                 <a href='page2A.html'>JOIN US </a>
                 <a href='page2B.html'>FOOD LOSS </a>
@@ -63,7 +63,7 @@ public class PageMission implements Handler {
             <div class='header'>
             <img src="logo.png" align='left'>
                 <h1>GET TO KNOW US</h1>
-                <h2>Website quote </h2>
+                <h2 style="text-align: center;">Website quote </h2>
             </div>
         """;
 

@@ -20,16 +20,22 @@ body {
    color: #ffffff;
 }
 
+.logo {
+  font-family: serif;
+  color: #40826D;
+  font-size: 22px;
+}
+
 .header h1 {
    font-size: 70px;
    font-family: 'Overpass', Helvetica, sans-serif;
-   padding-left: 100px;
+   padding-left: auto;
    padding-top: 40px;
 }
 
 .header h2 {
   font-size: 30px;
-  padding-left: 100px;
+  padding-left: auto;
   font-family: 'Overpass', Helvetica, sans-serif;
 }
 

@@ -47,7 +47,7 @@ public class PagePersona implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/'>WEBSITE LOGO NAME / BRAND</a>
+                <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
                 <a href='page2A.html'>JOIN US </a>
                 <a href='page2B.html'>FOOD LOSS </a>
@@ -65,29 +65,25 @@ public class PagePersona implements Handler {
             </div>
         """;
 
-        // Add Div for page Content
-        html = html + "<div class='content'>";
-
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Personas> personaList = jdbc.getPersonas();
 
         html = html + """
                 <div class="grid-container">
                     <div class="item1">
-                    <table style="width:100%"><tr><th>Persona Names</th><th>Persona Unique IDs</th>
+                    <table style="width:100%""text-align: center;"><tr><th>Persona Unique IDs</th><th>Persona Names</th>
                     """;
 
                     for (Personas personaData : personaList) {
                         html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td></tr>";
                     }
          html = html + """
-                    </div>
+                            </div>
                         </div>
-                            """; 
-                            
+                    """;         
 
         // Footer
-        html = html + """
+       /*  html = html + """
             <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
@@ -95,7 +91,7 @@ public class PagePersona implements Handler {
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-        
+        */
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
