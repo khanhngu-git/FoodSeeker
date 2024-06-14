@@ -183,6 +183,141 @@ public class JDBCConnection {
         return foodLoss;
     }
 
+    public ArrayList<FoodLoss> getAllCommodities() {
+        ArrayList<FoodLoss> allCommodities = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT DISTINCT commodity FROM FoodLoss;";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.commodity = results.getString("commodity");
+                allCommodities.add(food);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return allCommodities;
+    }
+
+    public ArrayList<FoodLoss> getAllActivities() {
+        ArrayList<FoodLoss> allActivities = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT DISTINCT activity FROM FoodLoss;";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.activity = results.getString("activity");
+                allActivities.add(food);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return allActivities;
+    }
+
+    public ArrayList<FoodLoss> getLossByCommodity(String commodity) {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "';";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.country = results.getString("countryName");
+                food.commodity = results.getString("commodity");
+                food.year = results.getString("year");
+                food.loss_percentage = results.getString("loss_percentage");
+                food.activity = results.getString("activity");
+                foodLoss.add(food);
+            }
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return foodLoss;
+    }
+
     public ArrayList<Students> getTeamMembers() {
         // Create the ArrayList of Country objects to return
         ArrayList<Students> teamList = new ArrayList<Students>();

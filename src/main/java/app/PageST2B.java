@@ -67,37 +67,46 @@ public class PageST2B implements Handler {
         """;
         
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> food = jdbc.getFullDatabase();
+        ArrayList<FoodLoss> commodities = jdbc.getAllCommodities();
 
         // Add Div for page Content
         html = html + """
                 <div class="grid-container">
-                    <div class="item1" style="width:100%">
-                    <button class="filter-button" onclick="alert('Table sorted.')">Sort and Filter</button>
-                    <p class="filter-menu"> M49 CODE </p>
-                    <input class="input-field" m49code="m49code" placeholder='Search code...'>
-                    <p class="filter-menu"> COUNTRY </p>
-                    <p class="filter-menu"> CPC CODE </p>
-                    <input class="input-field" m49code="cpccode" placeholder='Search code...'>
-                    <p class="filter-menu"> COMMODITY </p>
-                    <p class="filter-menu"> YEAR </p>
-                    <p class="filter-menu"> LOSS (%) </p>
-                    <p class="filter-menu"> ACTIVITY </p>
-                    <button class="filter-button" onclick="alert('Filters cleared.')">Clear All</button>
-                    </div>
+                    <form action='/page2B.html' method='post'>
+                        <div class="item1" style="width:100%">
+                            <button class="filter-button" type="submit">Sort and Filter</button>
+                            <p class="filter-menu"> COMMODITY </p>
+                                <div class='form-group'>
+                                    <select id='commodities_drop' name='commodities_drop'>
+                                    <option> </option>""";
+
+                                    for (FoodLoss commodity: commodities) {
+                                        html = html + "<option>" + commodity.getcommodity() + "</option>";
+                                    }
+                                    
+                            html = html + """
+                                    </select>
+                                </div>
+                            <p class="filter-menu"> YEAR </p>
+                            <p class="filter-menu"> LOSS (%) </p>
+                            <p class="filter-menu"> ACTIVITY </p>
+                            <button class="filter-button">Clear All</button>
+                        </div>
+                    </form>
                     <div class="item2">
-                    <table style="width:100%"><tr><th>M49 Code</th><th>Country Name</th><th>CPC Code</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>
-                    """;
-                    
-                    for (FoodLoss foodData : food) {
-                        String activity = foodData.activity;
-                        if (activity != null && activity.length() >= 2 && activity.startsWith("\"") && activity.endsWith("\"")) {
-                            activity = activity.substring(1, activity.length() - 1);
+                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>""";
+
+                        String commodities_drop = context.formParam("commodities_drop");
+                        // String commodities_drop = context.queryParam("commodities_drop");
+                        if (commodities_drop == null) {
+                            // If NULL, nothing to show, therefore we make some "no results" HTML
+                            html = html + "<h2><i>No Results to show for filters...</i></h2>";
+                        } else {
+                            // If NOT NULL, then lookup the movie by type!
+                            html = html + outputCommodity(commodities_drop);
                         }
-                        html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</td><td>" + 
-                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activity + "</td></tr>";
-                    }
-        html = html + """
+                        
+                    html = html + """
                     </div>
                 </div>
                 """;
@@ -107,6 +116,26 @@ public class PageST2B implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+    }
+
+    public String outputCommodity(String commodity) {
+        String html = "";
+
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> foodLoss = jdbc.getLossByCommodity(commodity);
+
+        for (FoodLoss foodData : foodLoss) {
+            String activity = foodData.activity;
+            if (activity != null && activity.length() >= 2 && activity.startsWith("\"") && activity.endsWith("\"")) {
+                // Remove the first and last character (quotes)
+                activity = activity.substring(1, activity.length() - 1);
+            }
+            html = html + "</td><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
+            foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activity + "</td></tr>";
+        }
+        html = html + "</ul>";
+
+        return html;
     }
 
 }
