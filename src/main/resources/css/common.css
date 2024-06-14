@@ -142,7 +142,25 @@ img.top-image {
   font-size: 48px;
   font-weight: bold;
   color: white;
- }
+}
+
+.filter-menu {
+  text-align: left;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 20px 10px;
+  color:#40826D;
+}
+
+.filter-button {
+  background: #40826D;
+  font-size: 18px;
+  color: white;
+  width: 100%;
+  padding: 16px 60px;
+  border: none;
+  border-radius: 8px;
+}
  
  /* Style the footer */
 .footer {
@@ -151,7 +169,7 @@ img.top-image {
   position: static;
   bottom: 0;
   text-align: center;
- }
+}
 
 .search-container {
   display: flex;
@@ -174,8 +192,8 @@ img.top-image {
   display: grid;
   grid-template-areas:
   'menu menu main main main main';
-  gap: 10px;
-  padding: 10px;
+  gap: 60px;
+  padding: 60px;
 }
 
 .grid-container > div {

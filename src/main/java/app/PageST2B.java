@@ -72,9 +72,19 @@ public class PageST2B implements Handler {
         // Add Div for page Content
         html = html + """
                 <div class="grid-container">
-                    <div class="item1" style="width:100%">Filter Menu</div>
+                    <div class="item1" style="width:100%">
+                    <button class="filter-button" onclick="alert('Table sorted.')">Sort and Filter</button>
+                    <p class="filter-menu"> M49 CODE </p>
+                    <p class="filter-menu"> COUNTRY </p>
+                    <p class="filter-menu"> CPC CODE </p>
+                    <p class="filter-menu"> COMMODITY </p>
+                    <p class="filter-menu"> YEAR </p>
+                    <p class="filter-menu"> LOSS (%) </p>
+                    <p class="filter-menu"> ACTIVITY </p>
+                    <button class="filter-button" onclick="alert('Filters cleared.')">Clear All</button>
+                    </div>
                     <div class="item2">
-                    <table style="width:100%"><tr><th>M49Code</th><th>Country Name</th><th>CPC Code</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>
+                    <table style="width:100%"><tr><th>M49 Code</th><th>Country Name</th><th>CPC Code</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>
                     """;
 
                     for (FoodLoss foodData : food) {
