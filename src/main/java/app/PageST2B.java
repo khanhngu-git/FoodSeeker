@@ -75,8 +75,10 @@ public class PageST2B implements Handler {
                     <div class="item1" style="width:100%">
                     <button class="filter-button" onclick="alert('Table sorted.')">Sort and Filter</button>
                     <p class="filter-menu"> M49 CODE </p>
+                    <input class="input-field" m49code="m49code" placeholder='Search code...'>
                     <p class="filter-menu"> COUNTRY </p>
                     <p class="filter-menu"> CPC CODE </p>
+                    <input class="input-field" m49code="cpccode" placeholder='Search code...'>
                     <p class="filter-menu"> COMMODITY </p>
                     <p class="filter-menu"> YEAR </p>
                     <p class="filter-menu"> LOSS (%) </p>
@@ -90,7 +92,6 @@ public class PageST2B implements Handler {
                     for (FoodLoss foodData : food) {
                         String activity = foodData.activity;
                         if (activity != null && activity.length() >= 2 && activity.startsWith("\"") && activity.endsWith("\"")) {
-                            // Remove the first and last character (quotes)
                             activity = activity.substring(1, activity.length() - 1);
                         }
                         html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</td><td>" + 
