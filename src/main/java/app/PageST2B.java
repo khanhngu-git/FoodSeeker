@@ -88,13 +88,13 @@ public class PageST2B implements Handler {
                     """;
                     
                     for (FoodLoss foodData : food) {
-                        String str = foodData.activity;
-                        if (str != null && str.length() >= 2 && str.startsWith("\"") && str.endsWith("\"")) {
+                        String activity = foodData.activity;
+                        if (activity != null && activity.length() >= 2 && activity.startsWith("\"") && activity.endsWith("\"")) {
                             // Remove the first and last character (quotes)
-                            str = str.substring(1, str.length() - 1);
+                            activity = activity.substring(1, activity.length() - 1);
                         }
                         html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</td><td>" + 
-                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + str + "</td></tr>";
+                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activity + "</td></tr>";
                     }
         html = html + """
                     </div>
