@@ -227,6 +227,50 @@ public class JDBCConnection {
         return allCommodities;
     }
 
+    public ArrayList<FoodLoss> getAllYears() {
+        ArrayList<FoodLoss> allYears = new ArrayList<FoodLoss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query =  "SELECT * FROM Date;";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.year = results.getString("year");
+                allYears.add(food);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return allYears;
+    }
+
     public ArrayList<FoodLoss> getAllActivities() {
         ArrayList<FoodLoss> allActivities = new ArrayList<FoodLoss>();
 
@@ -271,9 +315,10 @@ public class JDBCConnection {
         return allActivities;
     }
 
-    public ArrayList<FoodLoss> getLossByCommodity(String commodity) {
+    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
-
+        ArrayList<String> queries = new ArrayList<String>();
+        
         Connection connection = null;
 
         try {
@@ -284,11 +329,34 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            // The Query
-            String query =  "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "';";
-            
+            String query = "";
+            if (!commodity.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "'";
+                queries.add(query);
+            }
+            if (!activity.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE activity = '" + activity + "'";
+                queries.add(query);
+            }
+            if (!year1.equals("") && !year2.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE year > " + year1 + " AND year < " + year2;
+                queries.add(query);
+            }
+            if (!percent1.equals("") && !percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE loss_percentage > " + percent1 + " AND loss_percentage < " + percent2;
+                queries.add(query);
+            }
+
+            String intersectQuery = "";
+            for (int i = 0; i < queries.size(); ++i) {
+                if (i == queries.size() - 1) {
+                    intersectQuery += queries.get(i) + ";";
+                }
+                intersectQuery += queries.get(i) + " INTERSECT ";
+            }
+
             // Get Result
-            ResultSet results = statement.executeQuery(query);
+            ResultSet results = statement.executeQuery(intersectQuery);
             
             while (results.next()) {
                 FoodLoss food = new FoodLoss();
