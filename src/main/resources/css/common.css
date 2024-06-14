@@ -69,6 +69,7 @@ img.top-image {
   display: block;
   color: #40826D;
   text-align: center;
+  font-size: 18px;
   padding: 25px 34px;
   text-decoration: none;
 }
@@ -77,7 +78,7 @@ img.top-image {
   float:right;
   display: block;
   color: #40826D;
-  padding: 22px 34px;
+  padding: 23px 34px;
   text-decoration: none;
 }
  
@@ -154,30 +155,31 @@ img.top-image {
 }
 
 .filter-menu {
+  justify-content: left;
+  display: flex;
   text-align: left;
-  font-weight: bold;
   font-size: 18px;
-  padding: 20px 10px;
+  padding: 20px 0px;
   color:#40826D;
 }
 
 .filter-button {
+  text-align: center;
   background: #40826D;
-  font-size: 18px;
   color: white;
+  font-size: 18px;
+  padding: 20px 0px;
   width: 100%;
-  padding: 16px 60px;
   border: none;
   border-radius: 8px;
 }
 
-.input-field {
-  display: flex;
+.filter-drop {
   justify-content: left;
-  border: 1px solid #40826D;
-  width: 100%;
-  border-radius: 8px;
+  display:flex;
+  width: 350px;
 }
+
  /* Style the footer */
 .footer {
   background-color: #cccccc;
@@ -221,7 +223,6 @@ img.top-image {
 table {
   font-family: arial, sans-serif;
   border-collapse: collapse;
-  width: 100%;
 }
 
 td, th {

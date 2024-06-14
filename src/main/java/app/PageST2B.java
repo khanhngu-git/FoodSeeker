@@ -62,7 +62,7 @@ public class PageST2B implements Handler {
         html = html + """
             <div class='header'>
                 <h1>SEARCH THE DATA</h1>
-                <h2><li>Search the database with the option filters</li></h2>
+                <h2><li>Search the database by food groups and commodities.</li></h2>
             </div>
         """;
         
@@ -77,9 +77,9 @@ public class PageST2B implements Handler {
                     <div class="item1" style="width:100%">
                         <form action='/page2B.html' method='post'>
                             <button class="filter-button" type="submit">Sort and Filter</button>
-                            <p class="filter-menu"> COMMODITY </p>
+                            <p class="filter-menu"> COMMODITY &#x25BC;</p>
                                 <div class='form-group'>
-                                    <select id='commodities_drop' name='commodities_drop'>
+                                    <select id='commodities_drop' name='commodities_drop' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (FoodLoss commodity: commodities) {
@@ -89,10 +89,10 @@ public class PageST2B implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu"> YEAR </p>
+                            <p class="filter-menu"> YEAR &#x25BC;</p>
                                 <div class='form-group'>
-                                    <label for='year_drop1'> Starting year: </label>
-                                    <select id='year_drop1' name='year_drop1'>
+                                    <label for='year_drop1' class='filter-menu'> Start: </label>
+                                    <select id='year_drop1' name='year_drop1' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (FoodLoss year: years) {
@@ -103,8 +103,8 @@ public class PageST2B implements Handler {
                                     </select>
                                 </div>
                                 <div class='form-group'>
-                                    <label for='year_drop2'> Ending year: </label>
-                                    <select id='year_drop2' name='year_drop2'>
+                                    <label for='year_drop2' class='filter-menu'> End: </label>
+                                    <select id='year_drop2' name='year_drop2' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (FoodLoss year: years) {
@@ -114,10 +114,10 @@ public class PageST2B implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu"> LOSS (%) </p>
+                            <p class="filter-menu"> LOSS (%) &#x25BC;</p>
                                 <div class='form-group'>
-                                    <label for='percent_drop1'> Starting %: </label>
-                                    <select id='percent_drop1' name='percent_drop1'>
+                                    <label for='percent_drop1' class='filter-menu'> Start: </label>
+                                    <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (int i = 0; i <= 100; ++i) {
@@ -128,8 +128,8 @@ public class PageST2B implements Handler {
                                     </select>
                                 </div>
                                 <div class='form-group'>
-                                    <label for='percent_drop2'> Ending %: </label>
-                                    <select id='percent_drop2' name='percent_drop2'>
+                                    <label for='percent_drop2' class='filter-menu'> End: </label>
+                                    <select id='percent_drop2' name='percent_drop2' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (int i = 0; i <= 100; ++i) {
@@ -139,9 +139,9 @@ public class PageST2B implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu"> ACTIVITY </p>
+                            <p class="filter-menu"> ACTIVITY &#x25BC;</p>
                                 <div class='form-group'>
-                                    <select id='activity_drop' name='activity_drop'>
+                                    <select id='activity_drop' name='activity_drop' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (FoodLoss activity: activities) {
@@ -156,7 +156,8 @@ public class PageST2B implements Handler {
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>""";
+                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th>
+                        <th>Year</th><th>Loss (%)</th><th>Activity</th></tr>""";
 
                         String commodities_drop = context.formParam("commodities_drop");
                         String activity_drop = context.formParam("activity_drop");
