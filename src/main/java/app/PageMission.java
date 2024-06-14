@@ -107,8 +107,7 @@ public class PageMission implements Handler {
                     </div>
             """;
 
-        // This example uses JDBC to lookup the countries
-        JDBCConnection jdbc = new JDBCConnection();
+
 
         // Finish the List HTML
         html = html + "</ul>";

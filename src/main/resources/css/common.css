@@ -24,10 +24,12 @@ body {
    font-size: 70px;
    font-family: 'Overpass', Helvetica, sans-serif;
    padding-left: 100px;
+   padding-top: 40px;
 }
 
 .header h2 {
   font-size: 30px;
+  padding-left: 100px;
   font-family: 'Overpass', Helvetica, sans-serif;
 }
 

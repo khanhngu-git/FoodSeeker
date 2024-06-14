@@ -90,7 +90,7 @@ public class PageST2A implements Handler {
 
         // Footer
         html = html + """
-            <div class='footer'>
+            <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;

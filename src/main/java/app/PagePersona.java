@@ -80,15 +80,15 @@ public class PagePersona implements Handler {
                     for (Personas personaData : personaList) {
                         html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td></tr>";
                     }
-
          html = html + """
                     </div>
                         </div>
-                            """;   
+                            """; 
+                            
 
         // Footer
         html = html + """
-            <div class='footer'>
+            <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
