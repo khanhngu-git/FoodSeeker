@@ -86,10 +86,15 @@ public class PageST2B implements Handler {
                     <div class="item2">
                     <table style="width:100%"><tr><th>M49 Code</th><th>Country Name</th><th>CPC Code</th><th>Commodity</th><th>Year</th><th>Loss (%)</th><th>Activity</th></tr>
                     """;
-
+                    
                     for (FoodLoss foodData : food) {
+                        String str = foodData.activity;
+                        if (str != null && str.length() >= 2 && str.startsWith("\"") && str.endsWith("\"")) {
+                            // Remove the first and last character (quotes)
+                            str = str.substring(1, str.length() - 1);
+                        }
                         html = html + "<tr><td>" + foodData.m49Code + "</td><td>" + foodData.country + "</td><td>" + foodData.cpc_code + "</td><td>" + foodData.commodity + "</td><td>" + 
-                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + foodData.activity.replace("'", "") + "</td></tr>";
+                        foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + str + "</td></tr>";
                     }
         html = html + """
                     </div>
