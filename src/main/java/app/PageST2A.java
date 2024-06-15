@@ -62,7 +62,7 @@ public class PageST2A implements Handler {
         html = html + """
             <div class='header'>
                 <h1>SEARCH THE DATA</h1>
-                <h2><li>Search the database with the option filters</li></h2>
+                <h2><li>Search the database by country option filters.</li></h2>
             </div>
         """;
 

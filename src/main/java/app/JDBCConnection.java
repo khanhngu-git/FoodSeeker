@@ -346,6 +346,10 @@ public class JDBCConnection {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
                 queries.add(query);
             }
+            if(country.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss";
+                queries.add(query);
+            }
 
             String intersectQuery = "";
             for (int i = 0; i < queries.size(); ++i) {
@@ -415,6 +419,10 @@ public class JDBCConnection {
             }
             if (!percent1.equals("") && !percent2.equals("")) {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
+                queries.add(query);
+            }
+            if(commodity.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss";
                 queries.add(query);
             }
 
