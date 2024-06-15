@@ -3,21 +3,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap');
 
 * {
-   box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-   font-family: 'Lato', Helvetica, sans-serif;
-   margin: 0px;
-   padding: 0px;
+  font-family: 'Lato', Helvetica, sans-serif;
+  margin: 0px;
+  padding: 0px;
 }
 
 /* Header (div) formatting */
 .header {
-   padding: 70px;
-   text-align: left;
-   background-color: #50c878;
-   color: #ffffff;
+  padding: 70px;
+  text-align: left;
+  background-color: #50c878;
+  color: #ffffff;
 }
 
 .logo {
@@ -27,10 +27,11 @@ body {
 }
 
 .header h1 {
-   font-size: 70px;
-   font-family: 'Overpass', Helvetica, sans-serif;
-   padding-left: auto;
-   padding-top: 30px;
+  font-size: 70px;
+  font-family: 'Overpass', Helvetica, sans-serif;
+  padding-left: auto;
+  padding-top: 60px;
+
 }
 
 .header h2 {
@@ -48,7 +49,7 @@ body {
 
 /* Make the logo have a rounded edge */
 img.top-image {
-   vertical-align: middle;
+  vertical-align: middle;
 }
 
 /* CSS Layout from W3Schools: https://www.w3schools.com/css/css_templates.asp */
@@ -180,7 +181,7 @@ img.top-image {
 .filter-drop {
   justify-content: left;
   display:flex;
-  width: 350px;
+  width: 400px;
 }
 
  /* Style the footer */
@@ -222,10 +223,11 @@ img.top-image {
   padding-left: 60px;
   padding-bottom: 0px;
   padding-right: 60px;
+  gap: 20px;
 }
 
 .grid-container > div {
-  text-align: center;
+  text-align: left;
   padding: 20px 0;
   font-size: 30px;
 }

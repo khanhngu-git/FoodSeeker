@@ -50,7 +50,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT * FROM Country";
+            String query = "SELECT * FROM Country ORDER BY countryName ASC";
             
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -197,7 +197,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query =  "SELECT DISTINCT commodity FROM FoodLoss;";
+            String query =  "SELECT DISTINCT commodity FROM FoodLoss ORDER BY commodity ASC;";
             
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -285,7 +285,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query =  "SELECT DISTINCT activity FROM FoodLoss;";
+            String query =  "SELECT DISTINCT activity FROM FoodLoss ORDER BY activity ASC;";
             
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -344,6 +344,10 @@ public class JDBCConnection {
             }
             if (!percent1.equals("") && !percent2.equals("")) {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
+                queries.add(query);
+            }
+            if(country.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss";
                 queries.add(query);
             }
 
@@ -415,6 +419,10 @@ public class JDBCConnection {
             }
             if (!percent1.equals("") && !percent2.equals("")) {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
+                queries.add(query);
+            }
+            if(commodity.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss";
                 queries.add(query);
             }
 

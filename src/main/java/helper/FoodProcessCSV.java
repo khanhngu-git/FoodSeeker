@@ -101,6 +101,7 @@ public class FoodProcessCSV {
          System.out.println("Comment out 'dropTablesAndRecreateTables();' to avoid deleting tables and run again");
          System.exit(0);
       }
+      s.close();
       // Like JDBCConnection, we need some error handling.
       try {
          connection = DriverManager.getConnection(DATABASE);
@@ -239,7 +240,6 @@ public class FoodProcessCSV {
 
             // Get all of the columns in order (and remove double quuotes)
             // Note you will need to do the same in the FoodLoss.csv to match
-            String cpcGroupSectionDivision = (splitline[ClassFields.GROUP_SECTION_DIVISION]).replaceAll("^\"|\"$", "");
             String cpcClass = (splitline[ClassFields.CLASS]).replaceAll("^\"|\"$", "");
             String cpcSubClass = (splitline[ClassFields.SUBCLASS]).replaceAll("^\"|\"$", "");
             String cpcDescription = (splitline[ClassFields.DESCRIPTION]).replaceAll("^\"|\"$", "");
@@ -460,7 +460,6 @@ public class FoodProcessCSV {
            // Get all of the columns in order
            String m49Code = splitline[CountryFields.M49CODE];
            String countryName = splitline[CountryFields.COUNTRYNAME];
-
            // Note: the rest of the attributes are not used, but you can copy this method 
            // and modify to do a lookup and then load appropriate attributes into your other tables
            // String regionName = splitline[CountryFields.REGIONAME];
@@ -475,7 +474,7 @@ public class FoodProcessCSV {
 
             statement = connection.createStatement();
             query =  "SELECT *" + "\n" + 
-                     "FROM country" + "\n" +  
+                     "FROM country" + countryName + "\n" +  
                      "WHERE m49Code = \"" + m49Code + "\" ";
             //System.out.println("Looking up: \n" + query);
 
