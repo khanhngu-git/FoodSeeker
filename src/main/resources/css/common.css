@@ -160,7 +160,7 @@ img.top-image {
   display: flex;
   text-align: left;
   font-size: 18px;
-  padding: 20px 0px;
+  padding: 15px 0px;
   color:#40826D;
 }
 
@@ -183,6 +183,7 @@ img.top-image {
   display:flex;
   width: 400px;
 }
+
 
  /* Style the footer */
 .footer {
