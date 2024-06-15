@@ -474,7 +474,7 @@ public class FoodProcessCSV {
 
             statement = connection.createStatement();
             query =  "SELECT *" + "\n" + 
-                     "FROM country" + "\n" +  
+                     "FROM country" + countryName + "\n" +  
                      "WHERE m49Code = \"" + m49Code + "\" ";
             //System.out.println("Looking up: \n" + query);
 
