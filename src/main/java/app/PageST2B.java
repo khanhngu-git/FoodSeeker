@@ -141,8 +141,7 @@ public class PageST2B implements Handler {
                                 </div>
                             <p class="filter-menu"> ACTIVITY &#x25BC;</p>
                                 <div class='form-group'>
-                                    <select id='activity_drop' name='activity_drop' class='filter-drop'>
-                                    <option> </option>""";
+                                    <select id='activity_drop' name='activity_drop' class='filter-drop'>""";
 
                                     for (FoodLoss activity: activities) {
                                         html = html + "<option>" + activity.getActivity() + "</option>";
