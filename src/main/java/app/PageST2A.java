@@ -68,36 +68,141 @@ public class PageST2A implements Handler {
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Country> countryList = jdbc.getAllCountries();
+        ArrayList<FoodLoss> years = jdbc.getAllYears();
+        ArrayList<FoodLoss> activities = jdbc.getAllActivities();
 
         html = html + """
                 <div class="grid-container">
-                    <div class="item1" style="width:100%">Filter Menu</div>
-                    <div class="item2">
-                    <table style="width:100%"><tr><th>M49Code</th><th>Country Name</th>
-                    """;
+                    <div class="item1" style="width:100%">
+                        <form action='/page2A.html' method='post'>
+                            <button class="filter-button" type="submit">Sort and Filter</button>
+                            <p class="filter-menu"> COUNTRY &#x25BC;</p>
+                                <div class='form-group'>
+                                    <select id='country_drop' name='country_drop' class='filter-drop'>
+                                    <option> </option>""";
 
-                    for (Country countryData : countryList) {
-                        html = html + "<tr><td>" + countryData.getM49Code() + "</td><td>" + countryData.getName() + "</td><td>";
-                    }
+                                    for (Country country: countryList) {
+                                        html = html + "<option>" + country.getName() + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                            <p class="filter-menu"> YEAR &#x25BC;</p>
+                                <div class='form-group'>
+                                    <label for='year_drop1' class='filter-menu'> Start: </label>
+                                    <select id='year_drop1' name='year_drop1' class='filter-drop'>
+                                    <option> </option>""";
 
-         html = html + """
+                                    for (FoodLoss year: years) {
+                                        html = html + "<option>" + year.getYear() + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='year_drop2' class='filter-menu'> End: </label>
+                                    <select id='year_drop2' name='year_drop2' class='filter-drop'>
+                                    <option> </option>""";
+
+                                    for (FoodLoss year: years) {
+                                        html = html + "<option>" + year.getYear() + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                            <p class="filter-menu"> LOSS (%) &#x25BC;</p>
+                                <div class='form-group'>
+                                    <label for='percent_drop1' class='filter-menu'> Start: </label>
+                                    <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
+                                    <option> </option>""";
+
+                                    for (int i = 0; i <= 100; ++i) {
+                                        html = html + "<option>" + i + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='percent_drop2' class='filter-menu'> End: </label>
+                                    <select id='percent_drop2' name='percent_drop2' class='filter-drop'>
+                                    <option> </option>""";
+
+                                    for (int i = 0; i <= 100; ++i) {
+                                        html = html + "<option>" + i + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                            <p class="filter-menu"> ACTIVITY &#x25BC;</p>
+                                <div class='form-group'>
+                                    <select id='activity_drop' name='activity_drop' class='filter-drop'>""";
+
+                                    for (FoodLoss activity: activities) {
+                                        html = html + "<option>" + activity.getActivity() + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
+                                </div>
+                        </form>
+                        <button onclick="location.reload()" class="filter-button">Clear All</button>
                     </div>
-                        </div>
-                            """;
+                    
+                    <div class="item2">
+                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th>
+                        <th>Year</th><th>Loss (%)</th><th>Activity</th></tr>""";
 
-        /*// Footer
-        html = html + """
-            <div class="footer">
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
+                        String country_drop = context.formParam("country_drop");
+                        String activity_drop = context.formParam("activity_drop");
+                        String year_drop1 = context.formParam("year_drop1");
+                        String year_drop2 = context.formParam("year_drop2");
+                        String percent_drop1 = context.formParam("percent_drop1");
+                        String percent_drop2 = context.formParam("percent_drop2");
 
+                        if (country_drop == null && activity_drop == null && year_drop1 == null && percent_drop1 == null) {
+                            html = html + "<h3>Please select filters from menu...</h3>";
+                        } else {
+                            html = html + outputData(country_drop, activity_drop, year_drop1, year_drop2, percent_drop1, percent_drop2);
+                        }
+
+                    html = html + """
+                    </div>
+                </div>
+                """;
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-        */
-
+        
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
-        }
     }
+
+    public String outputData(String country, String activity, String year1, String year2, String percent1, String percent2) {
+        String html = "";
+
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> foodLoss = jdbc.getLossByFilter(country, activity, year1, year2, percent1, percent2);
+        
+        if (foodLoss.size() == 0) {
+            html = html + "<h3> No results match the chosen filters.</h3>";
+            html = html + "<h3> Please try again... </h3>";
+        }
+        for (FoodLoss foodData : foodLoss) {
+            String activityStr = foodData.activity;
+            if (activityStr != null && activityStr.length() >= 2 && activityStr.startsWith("\"") && activityStr.endsWith("\"")) {
+                // Remove the first and last character (quotes)
+                activityStr = activityStr.substring(1, activityStr.length() - 1);
+            }
+            html = html + "</td><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
+            foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activityStr + "</td></tr>";
+        }
+        html = html + "</ul>";
+
+        return html;
+    }
+}
