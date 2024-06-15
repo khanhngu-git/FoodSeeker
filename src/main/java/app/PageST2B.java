@@ -49,7 +49,7 @@ public class PageST2B implements Handler {
             <div class='topnav'>
                 <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
-                <a href='page2A.html'>JOIN US </a>
+                <a href='page2A.html'>COUNTRIES</a>
                 <a href='page2B.html'>FOOD LOSS </a>
                 <a href='page3A.html'>SIMILARITIES </a>
                 <a href='page3B.html'>FOOD LOSS RATIO </a>
@@ -62,7 +62,8 @@ public class PageST2B implements Handler {
         html = html + """
             <div class='header'>
                 <h1>SEARCH THE DATA</h1>
-                <h2><li>Search the database by food groups and commodities.</li></h2>
+                <h2>Search the database by food groups and commodities. Sort through the food loss data by selecting 
+                specific commodities within the filter provided on the side.</h2>
             </div>
         """;
         

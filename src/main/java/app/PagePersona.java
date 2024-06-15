@@ -49,7 +49,7 @@ public class PagePersona implements Handler {
             <div class='topnav'>
                 <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
-                <a href='page2A.html'>JOIN US </a>
+                <a href='page2A.html'>COUNTRIES</a>
                 <a href='page2B.html'>FOOD LOSS </a>
                 <a href='page3A.html'>SIMILARITIES </a>
                 <a href='page3B.html'>FOOD LOSS RATIO </a>
@@ -75,7 +75,7 @@ public class PagePersona implements Handler {
         html = html + """
                 <div class="grid-container">
                     <div class="item1">
-                    <table style="width:100%""text-align: center;"><tr><th>Persona Unique IDs</th><th>Persona Names</th>
+                    <table style="width:200%""text-align: center;"><tr><th>Persona Unique IDs</th><th>Persona Names</th>
                     """;
 
                     for (Personas personaData : personaList) {

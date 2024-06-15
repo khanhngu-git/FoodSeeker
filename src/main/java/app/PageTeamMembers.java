@@ -49,7 +49,7 @@ public class PageTeamMembers implements Handler {
             <div class='topnav'>
                 <a href='/' class='logo'>RMIT UNIVERSITY</a>
                 <a href='mission.html'>ABOUT US</a>
-                <a href='page2A.html'>JOIN US </a>
+                <a href='page2A.html'>COUNTRIES</a>
                 <a href='page2B.html'>FOOD LOSS </a>
                 <a href='page3A.html'>SIMILARITIES </a>
                 <a href='page3B.html'>FOOD LOSS RATIO </a>
@@ -61,12 +61,9 @@ public class PageTeamMembers implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Team Members</h1>
+                <h1>Project Team 123 Members</h1>
             </div>
         """;
-
-        // Add Div for page Content
-        html = html + "<div class='content'>";
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Students> studentList = jdbc.getTeamMembers();
@@ -74,17 +71,38 @@ public class PageTeamMembers implements Handler {
         html = html + """
                 <div class="grid-container">
                     <div class="item1">
-                    <table style="width:100%"><tr><th>Student Names</th><th>Student Numbers</th>
+                    <table style="width:200%"><tr><th>Student Names</th><th>Student Numbers</th>
                     """;
 
                     for (Students studentData : studentList) {
                         html = html + "<tr><td>" + studentData.getStudentName() + "</td><td>" + studentData.getStudentNo() + "</td></tr>";
                     }
-
-         html = html + """
+                    html = html + """
+                        </table>
                     </div>
-                        </div>
-                            """;      
+                </div>
+            </div>
+         """;  
+
+       html = html + """
+        <div class="team">
+            <h2>Member One: Khanh Nguyen</h2>
+            <h3>About:</h3>
+                <ul> 
+                <li>Student Number: s4090097 </li>
+                <li>Studying Software Engineering at RMIT Univerity</li>
+                </ul>
+            
+            <h2>Member Two: Nicole Tabije</h2>
+            <h3>About:</h3>
+                <ul> 
+                <li>Student Number: s4084215 </li>
+                <li>Studying Software Engineering at RMIT Univerity</li>
+                </ul>
+            
+                </div>
+            </div>
+                """;
 
         // Footer
         html = html + """
