@@ -27,10 +27,17 @@ body {
 }
 
 .header h1 {
+<<<<<<< HEAD
   font-size: 70px;
   font-family: 'Overpass', Helvetica, sans-serif;
   padding-left: auto;
   padding-top: 40px;
+=======
+   font-size: 70px;
+   font-family: 'Overpass', Helvetica, sans-serif;
+   padding-left: auto;
+   padding-top: 60px;
+>>>>>>> a4c39d6fd8a4b6ac0a632e0bb3b252c2f62ae761
 }
 
 .header h2 {
