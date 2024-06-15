@@ -62,6 +62,7 @@ public class PagePersona implements Handler {
         html = html + """
             <div class='header'>
                 <h1>Our Personas</h1>
+                <h2>Meet our Personas!</h2>
             </div>
         """;
 
@@ -78,20 +79,124 @@ public class PagePersona implements Handler {
                         html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td></tr>";
                     }
          html = html + """
+                                </table>
                             </div>
                         </div>
-                    """;         
+                    </div>
+                 """;         
+
+        html = html + """
+        <div class="persona">
+            <h2>Persona One: Emma Roberts</h2>
+            <h3>Background:</h3>
+                <ul> 
+                <li>Raised in Rural Canada.</li>
+                <li>Worked with her father in a family-owned cattle farm.</li>
+                <li>Recently moved to Australia to extend her connections with food businesses.</li>
+                </ul>
+            <h3>Attributes:</h3>
+                <ul>
+                <li>27 years old.</li>
+                <li>Single living in a 1-bedroom apartment complex.</li>
+                <li>Currently working as an environmental sustainability analyst.</li>
+                </ul>
+            <h3>Needs:</h3>
+                <ul>
+                <li>A web-application that displays statistics world-wide regarding food loss/waste.</li>
+                <li>Filtering functions for different years and countries.</li>
+                <li>Ability to add her own food loss and waste data.</li>
+                </ul>
+            <h3>Goals:</h3>
+                <ul>
+                <li>Minimise green-house gas emissions through reaching out to food businesses regarding food loss and waste.</li>
+                <li>Increase network with big brand food companies.</li>
+                <li>Collect information from different food suppliers to add to an online database.</li>
+                </ul>
+            <h3>Skills:</h3>
+                <ul>
+                <li>Excellent communication and networking.</li>
+                <li>Proficient knowledge in technology-based applications.</li>
+                <li>Very determined and focus oriented.</li>
+                </ul>
+            
+            <h2>Persona Two: Serina Mae Wyn</h2>
+            <h3>Background:</h3>
+                <ul> 
+                <li>Born in Manila, Philippines</li>
+                <li>Moved to Australia when she was 10 years old.</li>
+                <li>Middle child of 5</li>
+                </ul>
+            <h3>Attributes:</h3>
+                <ul>
+                <li>22 years old</li>
+                <li>Second year student at University of Melbourne</li>
+                <li>Studying in Bachelor of Psychology</li>
+                <li>Works part-time as a newly promoted manager in a restaurant</li>
+                <li>Lives in an apartment complex</li>
+                </ul>
+            <h3>Needs:</h3>
+                <ul>
+                <li>To be able to access a list of information of different kinds of foods and their sources and their food waste levels.</li>
+                <li>Minimise the amount of food that is being wasted due to being unsold and take into consideration which food is in more demand.</li>
+                </ul>
+            <h3>Goals:</h3>
+                <ul>
+                <li>To reduce the amount of food wasted due to not being used in the restaurant and prioritise in ordering 
+                    the right foods from better sources.</li>
+                </ul>
+            <h3>Skills:</h3>
+                <ul>
+                <li>Quite adept at technology and can navigate through websites and apps.</li>
+                <li>Physically active and likes to go on a run every day.</li>
+                <li>Likes to socialise and go out to eat with friends weekly.</li>
+                <li>Doesn't have much knowledge about how certain foods should be stored to reduce spoilage.</li>
+                </ul>
+            
+            <h2>Persona Three: Muhammad Ganteng</h2>
+            <h3>Background:</h3>
+                <ul> 
+                <li>Born in Jakarta, Indonesia</li>
+                <li>Recently moved to Australia</li>
+                <li>Only child of his family, no siblings</li>
+                </ul>
+            <h3>Attributes:</h3>
+                <ul>
+                <li>28 years old</li>
+                <li>On a worker's visa</li>
+                <li>Lives alone in an apartment in the city close to his workplace</li>
+                <li>Works as a full-time policy manager in an international food trading company.</li>
+                </ul>
+            <h3>Needs:</h3>
+                <ul>
+                <li>Requires an online platform that provides unbiased statistics regarding food loss/waste to ensure that his decision/policy making is well informed.</li>
+                <li>A web application that displays food loss/waste data from countries world-wide.</li>
+                </ul>
+            <h3>Goals:</h3>
+                <ul>
+                <li>To increase his company's profits by filtering through which countries provide the best traded goods.</li>
+                </ul>
+            <h3>Skills:</h3>
+                <ul>
+                <li>Proficient in English and knows how to navigate technology and websites.</li>
+                <li>Enjoys having a night out at the end of a work week.</li>
+                <li>Socially plays soccer with some work mates on the weekends.</li>
+                </ul>
+            
+                </div>
+            </div>
+                """; 
 
         // Footer
-       /*  html = html + """
+        html = html + """
             <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
+        
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-        */
+        
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
