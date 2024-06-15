@@ -186,7 +186,7 @@ public class PageST2A implements Handler {
         String html = "";
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> foodLoss = jdbc.getLossByFilter(country, activity, year1, year2, percent1, percent2);
+        ArrayList<FoodLoss> foodLoss = jdbc.getLossByCountryFilter(country, activity, year1, year2, percent1, percent2);
         
         if (foodLoss.size() == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
