@@ -62,12 +62,15 @@ public class PagePersona implements Handler {
         html = html + """
             <div class='header'>
                 <h1>Our Personas</h1>
-                <h2>Meet our Personas!</h2>
             </div>
         """;
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Personas> personaList = jdbc.getPersonas();
+
+        html = html + """
+                <h1 style="padding-left:60px;">Meet our Personas!</h1>
+        """;
 
         html = html + """
                 <div class="grid-container">
@@ -184,15 +187,14 @@ public class PagePersona implements Handler {
             
                 </div>
             </div>
-                """; 
-
+                """; /* 
         // Footer
         html = html + """
             <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
-        
+        */
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
