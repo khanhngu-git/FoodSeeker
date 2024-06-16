@@ -315,7 +315,7 @@ public class JDBCConnection {
         return allActivities;
     }
 
-    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String activity, String year1, String year2, String percent1, String percent2) {
+    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String activity, String year1, String year2, String percent1, String percent2, String percentAsc, String percentDesc) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
         
@@ -354,7 +354,14 @@ public class JDBCConnection {
             String intersectQuery = "";
             for (int i = 0; i < queries.size(); ++i) {
                 if (i == queries.size() - 1) {
-                    intersectQuery += queries.get(i) + ";";
+                    intersectQuery += queries.get(i);
+                    if (percentAsc != null) {
+                        intersectQuery += " ORDER BY loss_percentage ASC";
+                    }
+                    if (percentDesc != null) {
+                        intersectQuery += " ORDER BY loss_percentage DESC";
+                    }
+                    intersectQuery += ";";
                 }
                 intersectQuery += queries.get(i) + " INTERSECT ";
             }
@@ -390,7 +397,7 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2) {
+    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2, String percentAsc, String percentDesc) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
         
@@ -429,7 +436,14 @@ public class JDBCConnection {
             String intersectQuery = "";
             for (int i = 0; i < queries.size(); ++i) {
                 if (i == queries.size() - 1) {
-                    intersectQuery += queries.get(i) + ";";
+                    intersectQuery += queries.get(i);
+                    if (percentAsc != null) {
+                        intersectQuery += " ORDER BY loss_percentage ASC";
+                    }
+                    if (percentDesc != null) {
+                        intersectQuery += " ORDER BY loss_percentage DESC";
+                    }
+                    intersectQuery += ";";
                 }
                 intersectQuery += queries.get(i) + " INTERSECT ";
             }

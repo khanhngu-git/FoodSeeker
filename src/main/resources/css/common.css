@@ -180,8 +180,8 @@ img.top-image {
 
 .filter-drop {
   justify-content: left;
-  display:flex;
-  width: 400px;
+  display: block;
+  width: 70%;
 }
 
 

@@ -132,6 +132,10 @@ public class PageST2A implements Handler {
                                     
                                     html = html + """
                                     </select>
+                                    <input type=checkbox id='sort_asc' name='sort_asc' value='asc'>
+                                        Sort loss by ascending <br> 
+                                    <input type=checkbox id='sort_desc' name='sort_desc' value='desc'>
+                                        Sort loss by descending
                                 </div>
                             <p class="filter-menu"> ACTIVITY &#x25BC;</p>
                                 <div class='form-group'>
@@ -158,11 +162,13 @@ public class PageST2A implements Handler {
                         String year_drop2 = context.formParam("year_drop2");
                         String percent_drop1 = context.formParam("percent_drop1");
                         String percent_drop2 = context.formParam("percent_drop2");
+                        String percentAsc = context.formParam("sort_asc");
+                        String percentDesc = context.formParam("sort_desc");
 
-                        if (country_drop == null && activity_drop == null && year_drop1 == null && percent_drop1 == null) {
+                        if (country_drop == null && activity_drop == null && year_drop1 == null && percent_drop1 == null && percentAsc == null && percentDesc == null) {
                             html = html + "<h3>Please select filters from menu...</h3>";
                         } else {
-                            html = html + outputData(country_drop, activity_drop, year_drop1, year_drop2, percent_drop1, percent_drop2);
+                            html = html + outputData(country_drop, activity_drop, year_drop1, year_drop2, percent_drop1, percent_drop2, percentAsc, percentDesc);
                         }
 
                     html = html + """
@@ -177,11 +183,11 @@ public class PageST2A implements Handler {
         context.html(html);
     }
 
-    public String outputData(String country, String activity, String year1, String year2, String percent1, String percent2) {
+    public String outputData(String country, String activity, String year1, String year2, String percent1, String percent2, String percentAsc, String percentDesc) {
         String html = "";
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> foodLoss = jdbc.getLossByCountryFilter(country, activity, year1, year2, percent1, percent2);
+        ArrayList<FoodLoss> foodLoss = jdbc.getLossByCountryFilter(country, activity, year1, year2, percent1, percent2, percentAsc, percentDesc);
         
         if (foodLoss.size() == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
