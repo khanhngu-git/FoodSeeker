@@ -133,8 +133,8 @@ public class PageST2A implements Handler {
                                     html = html + """
                                     </select>
                                     <div class="check-box">
-                                        <input type=checkbox id='sort_asc' name='sort_asc' value='asc'>Sort loss by ascending<br> 
-                                        <input type=checkbox id='sort_desc' name='sort_desc' value='desc'>Sort loss by descending
+                                        <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
+                                        <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
                                     </div>
                                 </div>
                             <p class="filter-menu"> ACTIVITY &#x25BC;</p>
