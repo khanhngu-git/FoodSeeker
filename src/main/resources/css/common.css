@@ -41,10 +41,10 @@ body {
 }
 
 .header img {
-    border-radius: 0%;
-    width: 40%;
-    padding-top: 55px;
-    padding-right: 80px;
+  border-radius: 0%;
+  width: 40%;
+  padding-top: 55px;
+  padding-right: 80px;
 }
 
 /* Make the logo have a rounded edge */
@@ -146,7 +146,7 @@ img.top-image {
 
 .opening-text {
   text-align: center;
-  padding-top: 400;
+  padding-top: 350px;
   width: 50%;
   margin-right: auto;
   margin-left: auto;
@@ -166,16 +166,16 @@ img.top-image {
 
 .filter-button {
   background: #40826D;
-    color: white;
-    font-size: 18px;
-    padding: 15px 0px;
-    width: 70%;
-    border: none;
-    border-radius: 8px;
-    text-align: center;
-    margin-left: 0;  
-    margin-top: 10px;
-    display: block;
+  color: white;
+  font-size: 18px;
+  padding: 15px 0px;
+  width: 70%;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  margin-left: 0;  
+  margin-top: 10px;
+  display: block;
 }
 
 .filter-drop {
@@ -194,18 +194,27 @@ img.top-image {
   text-align: center;
 }
 
-.search-container {
+.button-container {
   display: flex;
-  justify-content: center; /* Center the search bar */
-  margin-top: 200px; /* Adjust the top margin */
+  justify-content: center;
+  margin-top: 80px;
+  gap: 50px;
 }
 
-.search-container input[type="search"] {
-  padding: 15px;
-  font-size: 16px;
-  border: 1px solid #ffffff;
-  border-radius: 12px 12px 12px 12px;
-  width: 500px;
+.page-button {
+  background: #40826D;
+  color: white;
+  font-size: 18px;
+  padding: 15px 0px;
+  width: 200px;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.page-button:hover {
+  background: #ddd;
+  color: black;
 }
 
 .item1 { 

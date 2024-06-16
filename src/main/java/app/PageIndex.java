@@ -70,10 +70,13 @@ public class PageIndex implements Handler {
         <div class = "background">
             <p class="opening-text">  In """ + " " + year + ", " + country +
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
-            "<div class='search-container'>" +
-                "<form action='/search' method='GET'>" +
-                    "<input type='search' name='query' placeholder='Search the database (1966 - 2022)...'>" +
-                "</form>" +
+            "<p style='color: white; text-align: center; font-size: 22px;'>" +
+            "Search food waste/loss data from <b>1966</b> to <b>2022</b></p>" +
+            "<div class = 'button-container'>" +
+                "<a href='page2A.html'><button class='page-button'>Loss by Countries</button></a>" +
+                "<a href='page2B.html'><button class='page-button'>Loss by Food Groups</button></a>" +
+                "<a href='page3A.html'><button class='page-button'>Food Similarities</button></a>" +
+                "<a href='page3B.html'><button class='page-button'>Food Loss Ratio</button></a>" +
             "</div>" +
         "</div>";
 
