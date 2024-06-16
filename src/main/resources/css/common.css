@@ -184,8 +184,14 @@ img.top-image {
   width: 70%;
 }
 
+.check-box {
+  padding-top: 20px;
+  color:#40826D;
+  display: block;
+  text-align: left;
+  font-size: 18px;
+}
 
- /* Style the footer */
 .footer {
   background-color: #cccccc;
   padding: 10px;
@@ -198,7 +204,7 @@ img.top-image {
   display: flex;
   justify-content: center;
   margin-top: 80px;
-  gap: 50px;
+  gap: 20px;
 }
 
 .page-button {

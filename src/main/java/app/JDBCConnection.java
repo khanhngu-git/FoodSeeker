@@ -241,7 +241,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query =  "SELECT * FROM Date;";
+            String query =  "SELECT * FROM Date WHERE year <= 2022;";
             
             // Get Result
             ResultSet results = statement.executeQuery(query);
