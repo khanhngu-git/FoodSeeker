@@ -55,27 +55,56 @@ public class PageST3B implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 3.B</h1>
+                <h1>FOOD LOSS RATIO</h1>
+                <h2>Indentify foods that have similar rates of food loss/waste.</h2>
             </div>
         """;
 
         // Add Div for page Content
-        html = html + "<div class='content'>";
-
-        // Add HTML for the page content
         html = html + """
-            <p>Subtask 3.B page content</p>
-            """;
+                <div class="grid-container">
+                    <div class="item1" style="width:100%">
+                        <form action='/page2A.html' method='post'>
+                            <button class="filter-button" type="submit">Sort and Filter</button>
+                            <p class="filter-menu"> COMMODITY &#x25BC;</p>
+                            <div class='form-group'>
+                                <select id='commodity_drop' name='commodity_drop' class='filter-drop'>
+                                <option> </option>
+                                </select>
+                            </div>
+                            <p class="filter-menu"> LOSS (%) &#x25BC;</p>
+                            <div class='form-group'>
+                                <label for='percent_drop1' class='filter-menu'> Start: </label>
+                                <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
+                                <option> </option>
+                                </select>
+                            </div>
+                            <div class='form-group'>
+                                <label for='percent_drop2' class='filter-menu'> End: </label>
+                                <select id='percent_drop2' name='percent_drop2' class='filter-drop'>
+                                <option> </option>
+                                </select>
+                                <div class="check-box">
+                                    <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
+                                    <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
+                                </div>
+                            </div>
+                        </form>
+                        <button onclick="location.reload()" class="filter-button">Clear All</button>
+                    </div>
+                    
+                    <div class="item2">
+                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th><th>Loss (%)</th><th>Similarity Score</th></tr>""";
+                        for (int i = 1; i <= 5; ++i) {
+                            html = html + "<td>" + i + "</td><td>Commodity #" + i + "</td><td>...%</td><td>...%</td></tr>";
+                        }   
+                    html = html + """
+                    </div>
+                </div>
+                """;
 
         // Close Content div
         html = html + "</div>";
-
-        // Footer
-        html = html + """
-            <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";

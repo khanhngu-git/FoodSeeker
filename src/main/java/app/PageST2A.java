@@ -199,7 +199,7 @@ public class PageST2A implements Handler {
                 // Remove the first and last character (quotes)
                 activityStr = activityStr.substring(1, activityStr.length() - 1);
             }
-            html = html + "</td><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
+            html = html + "<td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
             foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activityStr + "</td></tr>";
         }
         html = html + "</ul>";
