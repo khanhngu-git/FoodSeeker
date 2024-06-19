@@ -44,8 +44,8 @@ public class PageMission implements Handler {
                 <div class="dropdown">
                     <button class="dropbtn">SORT BY &#x25BC</button>
                     <div class="dropdown-content">
-                        <a href="page2A.html">SIMILAR COUNTRIES</a>
-                        <a href="page2B.html">SIMILAR FOOD GROUPS</a>
+                        <a href="page2A.html">BY COUNTRY</a>
+                        <a href="page2B.html">BY FOOD GROUPS</a>
                     </div>
                 </div>
                 <div class="dropdown">
