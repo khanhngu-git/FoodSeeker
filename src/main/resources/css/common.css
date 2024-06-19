@@ -173,7 +173,7 @@ img.top-image {
   border: none;
   border-radius: 8px;
   text-align: center;
-  margin-left: 0;  
+  margin-left: 0;
   margin-top: 10px;
   display: block;
 }
@@ -186,6 +186,24 @@ img.top-image {
   justify-content: left;
   display: block;
   width: 70%;
+}
+
+.filter-button-clear {
+  background: #40826D;
+  color: white;
+  font-size: 18px;
+  padding: 15px 0px;
+  width: 70%;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  margin-left: 0;
+  margin-top: 10px;
+  display: block;
+}
+
+.filter-button-clear:hover {
+  background-color: #D21404;
 }
 
 .check-box {
