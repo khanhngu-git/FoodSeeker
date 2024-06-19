@@ -68,9 +68,9 @@ public class PageST2A implements Handler {
 
         html = html + """
                 <div class="grid-container">
-                    <div class="item1" style="width:100%">
+                    <div class="item1" style="width:550px">
                         <form action='/page2A.html' method='post'>
-                            <button class="filter-button" type="submit">Sort and Filter</button>
+                            <button onclick="location.reload()" class="filter-button">Clear All</button>
                             <p class="filter-menu"> COUNTRY &#x25BC;</p>
                                 <div class='form-group'>
                                     <select id='country_drop' name='country_drop' class='filter-drop'>
@@ -148,8 +148,8 @@ public class PageST2A implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
+                        <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
-                        <button onclick="location.reload()" class="filter-button">Clear All</button>
                     </div>
                     
                     <div class="item2">

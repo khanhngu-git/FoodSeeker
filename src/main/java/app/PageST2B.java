@@ -69,9 +69,9 @@ public class PageST2B implements Handler {
         // Add Div for page Content
         html = html + """
                 <div class="grid-container">
-                    <div class="item1" style="width:100%">
+                    <div class="item1" style="width:550px">
                         <form action='/page2B.html' method='post'>
-                            <button class="filter-button" type="submit">Sort and Filter</button>
+                            <button onclick="location.reload()" class="filter-button">Clear All</button>
                             <p class="filter-menu"> COMMODITY &#x25BC;</p>
                                 <div class='form-group'>
                                     <select id='commodities_drop' name='commodities_drop' class='filter-drop'>
@@ -149,8 +149,8 @@ public class PageST2B implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
+                                <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
-                        <button onclick="location.reload()" class="filter-button">Clear All</button>
                     </div>
                     
                     <div class="item2">
@@ -201,10 +201,7 @@ public class PageST2B implements Handler {
                 // Remove the first and last character (quotes)
                 activityStr = activityStr.substring(1, activityStr.length() - 1);
             }
-            if (activityStr.isEmpty()) {
-                activityStr = "N/A";
-            }
-            html = html + "<td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
+            html = html + "</td><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
             foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activityStr + "</td></tr>";
         }
         html = html + "</ul>";
