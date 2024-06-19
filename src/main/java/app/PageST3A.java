@@ -65,7 +65,7 @@ public class PageST3A implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>COUNTRY LOSS RATIO</h1>
+                <h1>FIND SIMILAR COUNTRIES BASED ON FOOD LOSS PERCENTAGE</h1>
                 <h2>Identify locations with similar food loss/waste percentages.</h2>
             </div>
         """;

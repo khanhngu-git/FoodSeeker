@@ -65,7 +65,7 @@ public class PageST2A implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>SEARCH THE DATA</h1>
+                <h1>SORT THE DATA BY COUNTRY</h1>
                 <h2>Search the database by countries. Sort through the food loss data by selecting 
                 a country name within the filter provided on the side.</h2>
             </div>
