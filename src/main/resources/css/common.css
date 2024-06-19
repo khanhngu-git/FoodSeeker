@@ -178,6 +178,10 @@ img.top-image {
   display: block;
 }
 
+.filter-button:hover {
+  background-color: #50c878;
+}
+
 .filter-drop {
   justify-content: left;
   display: block;
