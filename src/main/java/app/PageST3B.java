@@ -88,7 +88,7 @@ public class PageST3B implements Handler {
                                 <option> </option>
                                 </select>
                             </div>
-                            <p class="filter-menu"> LOSS (%) &#x25BC;</p>
+                            <p class="filter-menu"><span style="color: #D2042D">* </span> LOSS MARGIN(%) &#x25BC;</p>
                             <div class='form-group'>
                                 <label for='percent_drop1' class='filter-menu'> Start: </label>
                                 <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
