@@ -219,7 +219,7 @@ img.top-image {
 }
 
 .check-box {
-  padding-top: 20px;
+  padding: 20px 0px;
   color:#40826D;
   display: block;
   text-align: left;
@@ -390,7 +390,8 @@ tr:nth-child(even) {
 
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns:auto;
+  justify-content: center;
   gap: 20px;
   text-align: center;
   margin-top: 20px;
