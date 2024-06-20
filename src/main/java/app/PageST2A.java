@@ -124,7 +124,7 @@ public class PageST2A implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu"> LOSS (%) &#x25BC;</p>
+                            <p class="filter-menu"> LOSS RANGE (%) &#x25BC;</p>
                                 <div class='form-group'>
                                     <label for='percent_drop1' class='filter-menu'> Start: </label>
                                     <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
