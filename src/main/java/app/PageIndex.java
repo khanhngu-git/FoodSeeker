@@ -81,14 +81,19 @@ public class PageIndex implements Handler {
             <p class="opening-text">  In """ + " " + year + ", " + country +
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
             "<p style='color: white; text-align: center; font-size: 22px;'>" +
-            "Search food waste/loss data from <b>1966</b> to <b>2022</b></p>" +
-            "<div class = 'button-container'>" +
-                "<a href='page2A.html'><button class='page-button'>Loss by Countries</button></a>" +
-                "<a href='page2B.html'><button class='page-button'>Loss by Food Groups</button></a>" +
-                "<a href='page3A.html'><button class='page-button'>Food Similarities</button></a>" +
-                "<a href='page3B.html'><button class='page-button'>Food Loss Ratio</button></a>" +
-            "</div>" +
-        "</div>";
+            "Search food waste/loss data from <b style='color:#50c878;'>1966</b> to <b style='color:#50c878;'>2022</b></p>";
+            html = html + """
+            <div class="info-grid">
+                <div><b style='color:#50c878;'><u>Countries</u></b></div>
+                <div><b style='color:#50c878;'><u>Food Groups</u></b></div>
+                <div><b style='color:#50c878;'><u>Country Similarities</u></b></div>  
+                <div><b style='color:#50c878;'><u>Food Similarties</u></b></div>
+                <div>Search and sort the database filtering by countries.</div>
+                <div>Search and sort the database filtering by commodities.</div>
+                <div>Identify locations with similar food loss and waste.</div>
+                <div>Indentify foods that have similar rates of food loss/waste.</div>
+            </div>
+        </div>""";
 
         // Footer
         html = html + """
