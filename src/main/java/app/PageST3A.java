@@ -90,7 +90,7 @@ public class PageST3A implements Handler {
                             <div class='form-group'>
                                 <select id='country_drop' name='country_drop' class='filter-drop'>
                                 <option> </option>""";
-                                
+
                                 for (Country country: countryList) {
                                     html = html + "<option>" + country.getName() + "</option>";
                                 }
@@ -111,7 +111,7 @@ public class PageST3A implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu">LOSS MARGIN(%) &#x25BC;</p>
+                            <p class="filter-menu">LOSS MARGIN (%) &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
                                 <option> </option>""";

@@ -93,7 +93,7 @@ public class PageST2B implements Handler {
                                     <option> </option>""";
 
                                     for (FoodLoss commodity: commodities) {
-                                        html = html + "<option>" + commodity.getcommodity() + "</option>";
+                                        html = html + "<option>" + commodity.getCommodity() + "</option>";
                                     }
                                     
                                     html = html + """

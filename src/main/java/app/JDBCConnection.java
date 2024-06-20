@@ -315,6 +315,116 @@ public class JDBCConnection {
         return allActivities;
     }
 
+    public ArrayList<Students> getTeamMembers() {
+        // Create the ArrayList of Country objects to return
+        ArrayList<Students> teamList = new ArrayList<Students>();
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT * FROM Students";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                String studentName     = results.getString("studentName");
+                String studentNo  = results.getString("studentNo");
+
+                // Create a Country Object
+                Students teamMember = new Students(studentName, studentNo);
+
+                // Add the Country object to the array
+                teamList.add(teamMember);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return teamList;
+    }
+
+    public ArrayList<Personas> getPersonas() {
+        // Create the ArrayList of Country objects to return
+        ArrayList<Personas> personaList = new ArrayList<Personas>();
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT * FROM Personas";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                int personaID     = results.getInt("personaID");
+                String name  = results.getString("Name");
+
+                // Create a Country Object
+                Personas persona = new Personas(personaID, name);
+
+                // Add the Country object to the array
+                personaList.add(persona);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return personaList;
+    }
+
     public ArrayList<FoodLoss> getLossByFilter(String commodity, String year1, String year2, String percent1, String percent2, String percentSort) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
@@ -479,11 +589,11 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<Students> getTeamMembers() {
-        // Create the ArrayList of Country objects to return
-        ArrayList<Students> teamList = new ArrayList<Students>();
-
-        // Setup the variable for the JDBC connection
+    public ArrayList<FoodLoss> getFoodSimilarity(String commodity, String year, String percent) {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+        ArrayList<FoodLoss> commodities = getAllCommodities();
+        ArrayList<String> queries = new ArrayList<String>();
+        
         Connection connection = null;
 
         try {
@@ -494,25 +604,41 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            // The Query
-            String query = "SELECT * FROM Students";
+            String query = "";
             
-            // Get Result
-            ResultSet results = statement.executeQuery(query);
-
-            // Process all of the results
-            while (results.next()) {
-                // Lookup the columns we need
-                String studentName     = results.getString("studentName");
-                String studentNo  = results.getString("studentNo");
-
-                // Create a Country Object
-                Students teamMember = new Students(studentName, studentNo);
-
-                // Add the Country object to the array
-                teamList.add(teamMember);
+            for (FoodLoss allCommodities : commodities) {
+                if (!commodity.equals("") && year.equals("")) {
+                    query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "'";
+                    queries.add(query);
+                }
+                else if (!commodity.equals("") && !year.equals("")) {
+                    query = "SELECT commodity, year, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "' AND year = " + year;
+                    queries.add(query);
+                }
             }
 
+            String unionQuery = "";
+
+            for (int i = 0; i < queries.size(); ++i) {
+                if (i == queries.size() - 1) {
+                    unionQuery += queries.get(i) + ";";
+                } else {
+                    unionQuery += queries.get(i) + " UNION ";
+                }
+            }
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(unionQuery);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.commodity = results.getString("commodity");
+                if (!year.equals("")) {
+                    food.year = results.getString("year");
+                }
+                food.avg_loss = results.getDouble("AVG(loss_percentage)");
+                foodLoss.add(food);
+            }
             // Close the statement because we are done with it
             statement.close();
         } catch (SQLException e) {
@@ -529,16 +655,13 @@ public class JDBCConnection {
                 System.err.println(e.getMessage());
             }
         }
-
-        // Finally we return all of the countries
-        return teamList;
+        return foodLoss;
     }
 
-    public ArrayList<Personas> getPersonas() {
-        // Create the ArrayList of Country objects to return
-        ArrayList<Personas> personaList = new ArrayList<Personas>();
-
-        // Setup the variable for the JDBC connection
+    public ArrayList<FoodLoss> getCountrySimilarity(String country, String year, String percent) {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+        ArrayList<String> queries = new ArrayList<String>();
+        
         Connection connection = null;
 
         try {
@@ -549,25 +672,19 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            // The Query
-            String query = "SELECT * FROM Personas";
+            String query = "";
             
+
             // Get Result
             ResultSet results = statement.executeQuery(query);
-
-            // Process all of the results
+            
             while (results.next()) {
-                // Lookup the columns we need
-                int personaID     = results.getInt("personaID");
-                String name  = results.getString("Name");
-
-                // Create a Country Object
-                Personas persona = new Personas(personaID, name);
-
-                // Add the Country object to the array
-                personaList.add(persona);
+                FoodLoss food = new FoodLoss();
+                food.country = results.getString("countryName");
+                food.year = results.getString("year");
+                food.loss_percentage = results.getString("loss_percentage");
+                foodLoss.add(food);
             }
-
             // Close the statement because we are done with it
             statement.close();
         } catch (SQLException e) {
@@ -584,9 +701,7 @@ public class JDBCConnection {
                 System.err.println(e.getMessage());
             }
         }
-
-        // Finally we return all of the countries
-        return personaList;
+        return foodLoss;
     }
 
 }

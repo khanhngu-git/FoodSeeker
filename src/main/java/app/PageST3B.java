@@ -85,14 +85,14 @@ public class PageST3B implements Handler {
                 <div class="grid-container">
                     <div class="item1" style="width:550px">
                     <button onclick="location.reload()" class="filter-button-clear">Clear All</button>
-                        <form action='/page2A.html' method='post'>
+                        <form action='/page3B.html' method='post'>
                             <p class="filter-menu"><span style="color: #D2042D">* </span>COMMODITY &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='commodity_drop' name='commodity_drop' class='filter-drop'>
                                 <option> </option>""";
 
                                 for (FoodLoss commodity: commodities) {
-                                    html = html + "<option>" + commodity.getcommodity() + "</option>";
+                                    html = html + "<option>" + commodity.getCommodity() + "</option>";
                                 }
                                 
                                 html = html + """
@@ -111,7 +111,7 @@ public class PageST3B implements Handler {
                                     html = html + """
                                     </select>
                                 </div>
-                            <p class="filter-menu">LOSS MARGIN(%) &#x25BC;</p>
+                            <p class="filter-menu">LOSS MARGIN (%) &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='percent_drop' name='percent_drop' class='filter-drop'>
                                 <option> </option>""";
@@ -132,14 +132,21 @@ public class PageST3B implements Handler {
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th><th>Loss (%)</th><th>Similarity Score</th></tr>""";
-                        for (int i = 1; i <= 5; ++i) {
-                            html = html + "<td>" + i + "</td><td>Commodity #" + i + "</td><td>...%</td><td>...%</td></tr>";
-                        }   
+                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th><th>Avg. Loss (%)</th><th>Similarity Score</th></tr>""";
+                        String commodity = context.formParam("commodity_drop");
+                        String year = context.formParam("year_drop");
+                        String percent = context.formParam("percent_drop");
+
+                        if (commodity == null && year == null && percent == null) {
+                            html = html + "<h3>Please select filters from menu...</h3>";
+                        } else {
+                            html = html + "</tr>" + outputData(commodity, year, percent);
+                        }
                     html = html + """
                     </div>
                 </div>
                 """;
+        
 
         // Close Content div
         html = html + "</div>";
@@ -151,6 +158,27 @@ public class PageST3B implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+    }
+
+    public String outputData(String commodity, String year, String percent) {
+        String html = "";
+        int rank = 0;
+
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year, percent);
+        
+        if (foodLoss.size() == 0) {
+            html = html + "<h3> No results match the chosen filters.</h3>";
+            html = html + "<h3> Please try again... </h3>";
+        }
+        for (FoodLoss foodData : foodLoss) {
+            ++rank;
+            html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>" +
+            String.format("%.2f",foodData.avg_loss) + "</td><td>" + String.format("%.2f", (foodData.avg_loss) / (foodLoss.get(0).avg_loss)) + "</tr>";
+        }
+        html = html + "</ul>";
+
+        return html;
     }
 
 }
