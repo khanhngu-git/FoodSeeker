@@ -315,7 +315,95 @@ public class JDBCConnection {
         return allActivities;
     }
 
-    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String activity, String year1, String year2, String percent1, String percent2, String percentAsc, String percentDesc) {
+    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2, String percentSort) {
+        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+        ArrayList<String> queries = new ArrayList<String>();
+        
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "";
+            if (!commodity.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "'";
+                queries.add(query);
+            }
+            if (!commodity.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE countryName = '" + commodity + "'";
+                queries.add(query);
+            }
+            if (!activity.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE activity = '" + activity + "'";
+                queries.add(query);
+            }
+            if (!year1.equals("") && !year2.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE year >= " + year1 + " AND year <= " + year2;
+                queries.add(query);
+            }
+            if (!percent1.equals("") && !percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
+                queries.add(query);
+            }
+            if(commodity.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+                query = "SELECT * FROM FoodLoss";
+                queries.add(query);
+            }
+
+            String intersectQuery = "";
+            for (int i = 0; i < queries.size(); ++i) {
+                if (i == queries.size() - 1) {
+                    intersectQuery += queries.get(i);
+                    if (percentSort != null) {
+                        if (percentSort.equals("asc")) {
+                            intersectQuery += " ORDER BY loss_percentage ASC";
+                        }
+                        if (percentSort.equals("desc")) {
+                            intersectQuery += " ORDER BY loss_percentage DESC";
+                        }
+                    }
+                    intersectQuery += ";";
+                }
+                intersectQuery += queries.get(i) + " INTERSECT ";
+            }
+
+            // Get Result
+            ResultSet results = statement.executeQuery(intersectQuery);
+            
+            while (results.next()) {
+                FoodLoss food = new FoodLoss();
+                food.country = results.getString("countryName");
+                food.commodity = results.getString("commodity");
+                food.year = results.getString("year");
+                food.loss_percentage = results.getString("loss_percentage");
+                food.activity = results.getString("activity");
+                foodLoss.add(food);
+            }
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        return foodLoss;
+    }
+
+    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String activity, String year1, String year2, String percent1, String percent2, String percentSort) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
         
@@ -355,93 +443,13 @@ public class JDBCConnection {
             for (int i = 0; i < queries.size(); ++i) {
                 if (i == queries.size() - 1) {
                     intersectQuery += queries.get(i);
-                    if (percentAsc != null) {
-                        intersectQuery += " ORDER BY loss_percentage ASC";
-                    }
-                    if (percentDesc != null) {
-                        intersectQuery += " ORDER BY loss_percentage DESC";
-                    }
-                    intersectQuery += ";";
-                }
-                intersectQuery += queries.get(i) + " INTERSECT ";
-            }
-
-            // Get Result
-            ResultSet results = statement.executeQuery(intersectQuery);
-            
-            while (results.next()) {
-                FoodLoss food = new FoodLoss();
-                food.country = results.getString("countryName");
-                food.commodity = results.getString("commodity");
-                food.year = results.getString("year");
-                food.loss_percentage = results.getString("loss_percentage");
-                food.activity = results.getString("activity");
-                foodLoss.add(food);
-            }
-            // Close the statement because we are done with it
-            statement.close();
-        } catch (SQLException e) {
-            // If there is an error, lets just pring the error
-            System.err.println(e.getMessage());
-        } finally {
-            // Safety code to cleanup
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                // connection close failed.
-                System.err.println(e.getMessage());
-            }
-        }
-        return foodLoss;
-    }
-
-    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2, String percentAsc, String percentDesc) {
-        ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
-        ArrayList<String> queries = new ArrayList<String>();
-        
-        Connection connection = null;
-
-        try {
-            // Connect to JDBC data base
-            connection = DriverManager.getConnection(DATABASE);
-
-            // Prepare a new SQL Query & Set a timeout
-            Statement statement = connection.createStatement();
-            statement.setQueryTimeout(30);
-
-            String query = "";
-            if (!commodity.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "'";
-                queries.add(query);
-            }
-            if (!activity.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE activity = '" + activity + "'";
-                queries.add(query);
-            }
-            if (!year1.equals("") && !year2.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE year >= " + year1 + " AND year <= " + year2;
-                queries.add(query);
-            }
-            if (!percent1.equals("") && !percent2.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
-                queries.add(query);
-            }
-            if(commodity.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
-                query = "SELECT * FROM FoodLoss";
-                queries.add(query);
-            }
-
-            String intersectQuery = "";
-            for (int i = 0; i < queries.size(); ++i) {
-                if (i == queries.size() - 1) {
-                    intersectQuery += queries.get(i);
-                    if (percentAsc != null) {
-                        intersectQuery += " ORDER BY loss_percentage ASC";
-                    }
-                    if (percentDesc != null) {
-                        intersectQuery += " ORDER BY loss_percentage DESC";
+                    if (percentSort != null) {
+                        if (percentSort.equals("asc")) {
+                            intersectQuery += " ORDER BY loss_percentage ASC";
+                        }
+                        if (percentSort.equals("desc")) {
+                            intersectQuery += " ORDER BY loss_percentage DESC";
+                        }
                     }
                     intersectQuery += ";";
                 }
