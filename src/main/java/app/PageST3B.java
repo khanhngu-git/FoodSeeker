@@ -76,7 +76,7 @@ public class PageST3B implements Handler {
                     <div class="item1" style="width:550px">
                     <button onclick="location.reload()" class="filter-button-clear">Clear All</button>
                         <form action='/page2A.html' method='post'>
-                            <p class="filter-menu"> COMMODITY &#x25BC;</p>
+                            <p class="filter-menu"><span style="color: #D2042D">* </span>COMMODITY &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='commodity_drop' name='commodity_drop' class='filter-drop'>
                                 <option> </option>

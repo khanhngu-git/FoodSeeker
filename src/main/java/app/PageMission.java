@@ -65,7 +65,6 @@ public class PageMission implements Handler {
             <div class='header'>
             <img src="logo.png" align='left'>
                 <h1>GET TO KNOW US</h1>
-                <h2 style="text-align: center;">Website quote </h2>
             </div>
         """;
 
