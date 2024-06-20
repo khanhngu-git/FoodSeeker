@@ -75,7 +75,11 @@ public class PageST3B implements Handler {
                 <h2>Indentify foods that have similar rates of food loss/waste.</h2>
             </div>
         """;
-
+        
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> commodities = jdbc.getAllCommodities();
+        ArrayList<FoodLoss> years = jdbc.getAllYears();
+        
         // Add Div for page Content
         html = html + """
                 <div class="grid-container">
@@ -85,25 +89,43 @@ public class PageST3B implements Handler {
                             <p class="filter-menu"><span style="color: #D2042D">* </span>COMMODITY &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='commodity_drop' name='commodity_drop' class='filter-drop'>
-                                <option> </option>
+                                <option> </option>""";
+
+                                for (FoodLoss commodity: commodities) {
+                                    html = html + "<option>" + commodity.getcommodity() + "</option>";
+                                }
+                                
+                                html = html + """
+
                                 </select>
                             </div>
-                            <p class="filter-menu"><span style="color: #D2042D">* </span> LOSS MARGIN(%) &#x25BC;</p>
-                            <div class='form-group'>
-                                <label for='percent_drop1' class='filter-menu'> Start: </label>
-                                <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
-                                <option> </option>
-                                </select>
-                            </div>
-                            <div class='form-group'>
-                                <label for='percent_drop2' class='filter-menu'> End: </label>
-                                <select id='percent_drop2' name='percent_drop2' class='filter-drop'>
-                                <option> </option>
-                                </select>
-                                <div class="check-box">
-                                    <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
-                                    <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
+                            <p class="filter-menu"> YEAR &#x25BC;</p>
+                                <div class='form-group'>
+                                    <select id='year_drop' name='year_drop' class='filter-drop'>
+                                    <option> </option>""";
+
+                                    for (FoodLoss year: years) {
+                                        html = html + "<option>" + year.getYear() + "</option>";
+                                    }
+                                    
+                                    html = html + """
+                                    </select>
                                 </div>
+                            <p class="filter-menu">LOSS MARGIN(%) &#x25BC;</p>
+                            <div class='form-group'>
+                                <select id='percent_drop' name='percent_drop' class='filter-drop'>
+                                <option> </option>""";
+
+                                for (int i = 0; i <= 100; ++i) {
+                                    html = html + "<option>" + i + "</option>";
+                                }
+                                
+                                html = html + """
+                                </select>
+                            </div>
+                            <div class="check-box">
+                                <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
+                                <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
                             </div>
                             <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
