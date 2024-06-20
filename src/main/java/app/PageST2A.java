@@ -218,9 +218,25 @@ public class PageST2A implements Handler {
         }
         for (FoodLoss foodData : foodLoss) {
             String activityStr = foodData.activity;
+            String lossCauseString = foodData.cause_of_loss;
+            String foodSupplyStage = foodData.food_supply_stage;
+
             if (activityStr != null && activityStr.length() >= 2 && activityStr.startsWith("\"") && activityStr.endsWith("\"")) {
                 // Remove the first and last character (quotes)
                 activityStr = activityStr.substring(1, activityStr.length() - 1);
+            }
+            if (lossCauseString != null && lossCauseString.length() >= 2 && lossCauseString.startsWith("\"") && lossCauseString.endsWith("\"")) {
+                // Remove the first and last character (quotes)
+                lossCauseString = lossCauseString.substring(1, lossCauseString.length() - 1);
+            }
+            if (activityStr.isEmpty()) {
+                activityStr = "N/A";
+            }
+            if (foodSupplyStage.equals("")) {
+                foodSupplyStage = "N/A";
+            }
+            if (lossCauseString.isEmpty()) {
+                lossCauseString = "N/A";
             }
             
             html = html + "<tr><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
@@ -230,10 +246,10 @@ public class PageST2A implements Handler {
                 html = html + "<td>" + activityStr + "</td>";
             }
             if (supply_stage != null && supply_stage.equals("1")) {
-                html = html + "<td>" + foodData.food_supply_stage + "</td>";
+                html = html + "<td>" + foodSupplyStage + "</td>";
             }
             if (loss_cause != null && loss_cause.equals("1")) {
-                html = html + "<td>" + foodData.cause_of_loss + "</td>";
+                html = html + "<td>" + lossCauseString + "</td>";
             }
             html = html + "</tr>";
         }
