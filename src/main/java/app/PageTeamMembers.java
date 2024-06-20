@@ -41,24 +41,30 @@ public class PageTeamMembers implements Handler {
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
-                <a href='/' class='logo'>RMIT UNIVERSITY</a>
-                <a href='mission.html'>ABOUT US</a>
-                <div class="dropdown">
-                    <button class="dropbtn">SORT BY &#x25BC</button>
-                    <div class="dropdown-content">
-                        <a href="page2A.html">BY COUNTRY</a>
-                        <a href="page2B.html">BY FOOD GROUPS</a>
+                <a href='/' class='logo'>FOODSEEKER</a>
+                <div class='nav-container'>
+                    <div class='nav-items'>
+                        <a href='mission.html'>ABOUT US</a>
+                        <div class="dropdown">
+                            <button class="dropbtn">SORT BY &#x25BC</button>
+                            <div class="dropdown-content">
+                                <a href="page2A.html">BY COUNTRY</a>
+                                <a href="page2B.html">BY FOOD GROUPS</a>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="dropbtn">FIND SIMILARITIES &#x25BC</button>
+                            <div class="dropdown-content">
+                                <a href="page3A.html">SIMILAR COUNTRIES</a>
+                                <a href="page3B.html">SIMILAR FOOD GROUPS</a>
+                            </div>
+                        </div>
+                        <a href=''>NEED HELP?</a>
                     </div>
                 </div>
-                <div class="dropdown">
-                    <button class="dropbtn">FIND SIMILARITIES &#x25BC</button>
-                    <div class="dropdown-content">
-                        <a href="page3A.html">SIMILAR COUNTRIES</a>
-                        <a href="page3B.html">SIMILAR FOOD GROUPS</a>
-                    </div>
+                <div class='search-icon'>
+                    <img src="search-icon.png" alt="logo" width="25" height="25">
                 </div>
-                <a href=''>NEED HELP?</a>
-                <search-icon><img src="search-icon.png" alt="logo" width="25" height="25"></search-icon>
             </div>
         """;
 
