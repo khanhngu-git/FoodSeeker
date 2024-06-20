@@ -234,13 +234,6 @@ img.top-image {
   text-align: center;
 }
 
-.button-container {
-  display: flex;
-  justify-content: center;
-  margin-top: 80px;
-  gap: 20px;
-}
-
 .page-button {
   background: #40826D;
   color: white;
@@ -392,4 +385,21 @@ tr:nth-child(even) {
 /* Additional styling for dropdown hover */
 .dropdown-content a:hover {
   background-color: #ddd;
+}
+
+.info-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  gap: 20px;
+  padding-top: 100px;
+  padding-left: 300px;
+  padding-right: 300px;
+}
+
+.info-grid > div {
+  color: white;
+  text-align: center;
+  font-size: 24px;
+  padding: 10px
 }
