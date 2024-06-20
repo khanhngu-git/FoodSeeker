@@ -93,7 +93,7 @@ public class PageIndex implements Handler {
                 <div><b style='color:#50c878;'><u>Countries</u></b></div>
                 <div><b style='color:#50c878;'><u>Food Groups</u></b></div>
                 <div><b style='color:#50c878;'><u>Country Similarities</u></b></div>  
-                <div><b style='color:#50c878;'><u>Food Similarties</u></b></div>
+                <div><b style='color:#50c878;'><u>Food Similarities</u></b></div>
                 <div>Search and sort the database filtering by countries.</div>
                 <div>Search and sort the database filtering by commodities.</div>
                 <div>Identify locations with similar food loss and waste.</div>
