@@ -389,18 +389,26 @@ tr:nth-child(even) {
 }
 
 .info-grid {
-  position: relative;
   display: grid;
-  grid-template-columns: auto auto auto auto;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
-  padding-top: 100px;
-  padding-left: 300px;
-  padding-right: 300px;
+  text-align: center;
+  margin-top: 20px;
 }
 
-.info-grid > div {
-  color: white;
-  text-align: center;
-  font-size: 24px;
-  padding: 10px
+.info-grid div {
+  padding: 10px;
+  background-color: #cdf5d7;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Optional: add a subtle shadow */
+}
+
+.info-grid div b {
+  font-size: 18px;
+  color: #333;
+}
+
+.info-grid div span {
+  font-size: 14px;
+  color: #555;
 }

@@ -88,26 +88,21 @@ public class PageIndex implements Handler {
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
             "<p style='color: white; text-align: center; font-size: 22px;'>" +
             "Search food waste/loss data from <b style='color:#50c878;'>1966</b> to <b style='color:#50c878;'>2022</b></p>";
+            
             html = html + """
-            <div class="info-grid">
-                <div><b style='color:#50c878;'><u>Countries</u></b></div>
-                <div><b style='color:#50c878;'><u>Food Groups</u></b></div>
-                <div><b style='color:#50c878;'><u>Country Similarities</u></b></div>  
-                <div><b style='color:#50c878;'><u>Food Similarities</u></b></div>
-                <div>Search and sort the database filtering by countries.</div>
-                <div>Search and sort the database filtering by commodities.</div>
-                <div>Identify locations with similar food loss and waste.</div>
-                <div>Indentify foods that have similar rates of food loss/waste.</div>
-            </div>
+            <section class="info-section">
+                <div class="info-grid">
+                    <div><b style='color:#50c878;'><u>Countries</u></b><br>
+                        <span style="color: black">Search and sort the database filtering by countries.</span></div>
+                    <div><b style='color:#50c878;'><u>Food Groups</u></b><br>
+                        <span style="color: black">Search and sort the database filtering by commodities.</span></div>
+                    <div><b style='color:#50c878;'><u>Country Similarities</u></b><br>
+                        <span style="color: black">Identify locations with similar food loss and waste.</span></div>  
+                    <div><b style='color:#50c878;'><u>Food Similarities</u></b><br>
+                    <span style="color: black">Identify foods that have similar rates of food loss/waste.</span></div>
+                </div>
+            </section>
         </div>""";
-
-        // Footer
-        html = html + """
-        <br>
-            <div class="footer">
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
