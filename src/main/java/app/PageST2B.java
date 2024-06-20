@@ -80,7 +80,6 @@ public class PageST2B implements Handler {
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<FoodLoss> commodities = jdbc.getAllCommodities();
         ArrayList<FoodLoss> years = jdbc.getAllYears();
-        ArrayList<FoodLoss> activities = jdbc.getAllActivities();
 
         // Add Div for page Content
         html = html + """
@@ -154,38 +153,46 @@ public class PageST2B implements Handler {
                                         <input type='radio' id='sort_desc' name='sort' value='desc'> &#x2193; Sort loss by descending
                                     </div>
                                 </div>
-                            <p class="filter-menu"> ACTIVITY &#x25BC;</p>
+                            <p class="filter-menu"> ACTIVITY / SUPPLY / LOSS &#x25BC;</p>
                                 <div class='form-group'>
-                                    <select id='activity_drop' name='activity_drop' class='filter-drop'>""";
-
-                                    for (FoodLoss activity: activities) {
-                                        html = html + "<option>" + activity.getActivity() + "</option>";
-                                    }
-                                    
-                                    html = html + """
-                                    </select>
+                                    <div class="check-box">
+                                        <input type='checkbox' id='activity' name='activity' value='1'> Activity <br> 
+                                        <input type='checkbox' id='supply_stage' name='supply_stage' value='1'> Supply Stage <br>
+                                        <input type='checkbox' id='loss_cause' name='loss_cause' value='1'> Cause of Loss <br>
+                                    </div>
                                 </div>
                                 <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th>
-                        <th>Year</th><th>Loss (%)</th><th>Activity</th></tr>""";
+                        <table style="width:100%"><tr><th>Country Name</th><th>Commodity</th><th>Year</th><th>Loss (%)</th>""";
 
                         String commodities_drop = context.formParam("commodities_drop");
-                        String activity_drop = context.formParam("activity_drop");
                         String year_drop1 = context.formParam("year_drop1");
                         String year_drop2 = context.formParam("year_drop2");
                         String percent_drop1 = context.formParam("percent_drop1");
                         String percent_drop2 = context.formParam("percent_drop2");
                         String percentSort = context.formParam("sort");
+                        String activity = context.formParam("activity");
+                        String supply_stage = context.formParam("supply_stage");
+                        String loss_cause = context.formParam("loss_cause");
                         
 
-                        if (commodities_drop == null && activity_drop == null && year_drop1 == null && percent_drop1 == null && percentSort == null) {
+                        if (activity != null && activity.equals("1")) {
+                            html = html + "<th>Activity</th>";
+                        }
+                        if (supply_stage != null && supply_stage.equals("1")) {
+                            html = html + "<th>Supply Stage</th>";
+                        }
+                        if (loss_cause != null && loss_cause.equals("1")) {
+                            html = html + "<th>Cause of Loss</th>";
+                        }
+
+                        if (commodities_drop == null && year_drop1 == null && percent_drop1 == null && percentSort == null && activity == null && supply_stage == null && loss_cause == null) {
                             html = html + "<h3>Please select filters from menu...</h3>";
                         } else {
-                            html = html + outputData(commodities_drop, activity_drop, year_drop1, year_drop2, percent_drop1, percent_drop2, percentSort);
+                            html = html + "</tr>" + outputData(commodities_drop, year_drop1, year_drop2, percent_drop1, percent_drop2, percentSort, activity, supply_stage, loss_cause);
                         }
 
                     html = html + """
@@ -200,12 +207,11 @@ public class PageST2B implements Handler {
         context.html(html);
     }
 
-    public String outputData(String commodity, String activity, String year1, String year2, String percent1, String percent2, String percentSort) {
+    public String outputData(String commodity, String year1, String year2, String percent1, String percent2, String percentSort, String activity, String supply_stage, String loss_cause) {
         String html = "";
-        
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> foodLoss = jdbc.getLossByFilter(commodity, activity, year1, year2, percent1, percent2, percentSort);
+        ArrayList<FoodLoss> foodLoss = jdbc.getLossByFilter(commodity, year1, year2, percent1, percent2, percentSort);
         
         if (foodLoss.size() == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
@@ -217,11 +223,24 @@ public class PageST2B implements Handler {
                 // Remove the first and last character (quotes)
                 activityStr = activityStr.substring(1, activityStr.length() - 1);
             }
-            html = html + "</td><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
-            foodData.year + "</td><td>" + foodData.loss_percentage + "</td><td>" + activityStr + "</td></tr>";
+            
+            html = html + "<tr><td>" + foodData.country + "</td><td>" + foodData.commodity + "</td><td>" + 
+            foodData.year + "</td><td>" + foodData.loss_percentage + "</td>";
+            
+            if (activity != null && activity.equals("1")) {
+                html = html + "<td>" + activityStr + "</td>";
+            }
+            if (supply_stage != null && supply_stage.equals("1")) {
+                html = html + "<td>" + foodData.food_supply_stage + "</td>";
+            }
+            if (loss_cause != null && loss_cause.equals("1")) {
+                html = html + "<td>" + foodData.cause_of_loss + "</td>";
+            }
+            html = html + "</tr>";
         }
         html = html + "</ul>";
 
         return html;
     }
 }
+

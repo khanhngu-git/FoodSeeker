@@ -315,7 +315,7 @@ public class JDBCConnection {
         return allActivities;
     }
 
-    public ArrayList<FoodLoss> getLossByFilter(String commodity, String activity, String year1, String year2, String percent1, String percent2, String percentSort) {
+    public ArrayList<FoodLoss> getLossByFilter(String commodity, String year1, String year2, String percent1, String percent2, String percentSort) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
         
@@ -334,14 +334,6 @@ public class JDBCConnection {
                 query = "SELECT * FROM FoodLoss WHERE commodity = '" + commodity + "'";
                 queries.add(query);
             }
-            if (!commodity.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE countryName = '" + commodity + "'";
-                queries.add(query);
-            }
-            if (!activity.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE activity = '" + activity + "'";
-                queries.add(query);
-            }
             if (!year1.equals("") && !year2.equals("")) {
                 query = "SELECT * FROM FoodLoss WHERE year >= " + year1 + " AND year <= " + year2;
                 queries.add(query);
@@ -350,7 +342,7 @@ public class JDBCConnection {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
                 queries.add(query);
             }
-            if(commodity.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+            if(commodity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
                 query = "SELECT * FROM FoodLoss";
                 queries.add(query);
             }
@@ -382,6 +374,8 @@ public class JDBCConnection {
                 food.year = results.getString("year");
                 food.loss_percentage = results.getString("loss_percentage");
                 food.activity = results.getString("activity");
+                food.food_supply_stage = results.getString("food_supply_stage");
+                food.cause_of_loss = results.getString("cause_of_loss");
                 foodLoss.add(food);
             }
             // Close the statement because we are done with it
@@ -403,7 +397,7 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String activity, String year1, String year2, String percent1, String percent2, String percentSort) {
+    public ArrayList<FoodLoss> getLossByCountryFilter(String country, String year1, String year2, String percent1, String percent2, String percentSort) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<String> queries = new ArrayList<String>();
         
@@ -422,10 +416,6 @@ public class JDBCConnection {
                 query = "SELECT * FROM FoodLoss WHERE countryName = '" + country + "'";
                 queries.add(query);
             }
-            if (!activity.equals("")) {
-                query = "SELECT * FROM FoodLoss WHERE activity = '" + activity + "'";
-                queries.add(query);
-            }
             if (!year1.equals("") && !year2.equals("")) {
                 query = "SELECT * FROM FoodLoss WHERE year >= " + year1 + " AND year <= " + year2;
                 queries.add(query);
@@ -434,7 +424,7 @@ public class JDBCConnection {
                 query = "SELECT * FROM FoodLoss WHERE loss_percentage >= " + percent1 + " AND loss_percentage <= " + percent2;
                 queries.add(query);
             }
-            if(country.equals("") && activity.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
+            if(country.equals("") && year1.equals("") && year2.equals("") && percent1.equals("") && percent2.equals("")) {
                 query = "SELECT * FROM FoodLoss";
                 queries.add(query);
             }
@@ -466,6 +456,8 @@ public class JDBCConnection {
                 food.year = results.getString("year");
                 food.loss_percentage = results.getString("loss_percentage");
                 food.activity = results.getString("activity");
+                food.food_supply_stage = results.getString("food_supply_stage");
+                food.cause_of_loss = results.getString("cause_of_loss");
                 foodLoss.add(food);
             }
             // Close the statement because we are done with it
