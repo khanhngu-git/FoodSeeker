@@ -170,7 +170,7 @@ public class PageST3B implements Handler {
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year, percent);
         
-        if (foodLoss.size() == 0) {
+        if (foodLoss.size() == 0 || foodLoss.get(0).avg_loss == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
             html = html + "<h3> Please try again... </h3>";
         } else {
