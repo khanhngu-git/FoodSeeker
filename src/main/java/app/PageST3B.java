@@ -77,7 +77,7 @@ public class PageST3B implements Handler {
         """;
         
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> commodities = jdbc.getAllCommodities();
+        ArrayList<FoodLoss> commodities = jdbc.getOrderedCommodities();
         ArrayList<FoodLoss> years = jdbc.getAllYears();
         
         // Add Div for page Content
@@ -163,6 +163,7 @@ public class PageST3B implements Handler {
     public String outputData(String commodity, String year, String percent) {
         String html = "";
         int rank = 0;
+        double temp;
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year, percent);
@@ -172,9 +173,17 @@ public class PageST3B implements Handler {
             html = html + "<h3> Please try again... </h3>";
         }
         for (FoodLoss foodData : foodLoss) {
-            ++rank;
-            html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>" +
-            String.format("%.2f",foodData.avg_loss) + "</td><td>" + String.format("%.2f", (foodData.avg_loss) / (foodLoss.get(0).avg_loss)) + "</tr>";
+            if (foodData.commodity != null) {
+                ++rank;
+                html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>" +
+                String.format("%.2f",foodData.avg_loss) + "</td><td>";
+                if (foodData.avg_loss < foodLoss.get(0).avg_loss) {
+                    temp = foodData.avg_loss + foodLoss.get(0).avg_loss;
+                    html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / temp)) + "</td></tr>";
+                } else {
+                    html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / foodData.avg_loss)) + "</td></tr>";
+                }    
+            }  
         }
         html = html + "</ul>";
 

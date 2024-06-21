@@ -183,7 +183,7 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<FoodLoss> getAllCommodities() {
+    public ArrayList<FoodLoss> getOrderedCommodities() {
         ArrayList<FoodLoss> allCommodities = new ArrayList<FoodLoss>();
 
         Connection connection = null;
@@ -591,7 +591,7 @@ public class JDBCConnection {
 
     public ArrayList<FoodLoss> getFoodSimilarity(String commodity, String year, String percent) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
-        ArrayList<FoodLoss> commodities = getAllCommodities();
+        ArrayList<FoodLoss> commodities = getOrderedCommodities();
         ArrayList<String> queries = new ArrayList<String>();
         
         Connection connection = null;
@@ -605,14 +605,22 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             String query = "";
+            if (!commodity.equals("") && year.equals("")) {
+                query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + commodity + "'";
+                queries.add(query);
+            }
+            else if (!commodity.equals("") && !year.equals("")) {
+                query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + commodity + "' AND year = " + year;
+                queries.add(query);
+            }
             
             for (FoodLoss allCommodities : commodities) {
-                if (!commodity.equals("") && year.equals("")) {
+                if (!commodity.equals("") && year.equals("") && !allCommodities.getCommodity().equals(commodity)) {
                     query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "'";
                     queries.add(query);
                 }
-                else if (!commodity.equals("") && !year.equals("")) {
-                    query = "SELECT commodity, year, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "' AND year = " + year;
+                else if (!commodity.equals("") && !year.equals("") && !allCommodities.getCommodity().equals(commodity)) {
+                    query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "' AND year = " + year;
                     queries.add(query);
                 }
             }
@@ -623,7 +631,7 @@ public class JDBCConnection {
                 if (i == queries.size() - 1) {
                     unionQuery += queries.get(i) + ";";
                 } else {
-                    unionQuery += queries.get(i) + " UNION ";
+                    unionQuery += queries.get(i) + " UNION ALL ";
                 }
             }
             

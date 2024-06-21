@@ -78,7 +78,7 @@ public class PageST2B implements Handler {
         """;
         
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> commodities = jdbc.getAllCommodities();
+        ArrayList<FoodLoss> commodities = jdbc.getOrderedCommodities();
         ArrayList<FoodLoss> years = jdbc.getAllYears();
 
         // Add Div for page Content
