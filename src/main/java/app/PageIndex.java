@@ -92,21 +92,26 @@ public class PageIndex implements Handler {
             html = html + """
             <section class="info-section">
                 <div class="info-grid">
-                    <div><b style='color:#50c878;'><u>Countries</u></b><br>
-                        <span style="color: black">Search and sort the database filtering by countries.</span></div>
-                    <div><b style='color:#50c878;'><u>Food Groups</u></b><br>
-                        <span style="color: black">Search and sort the database filtering by commodities.</span></div>
-                    <div><b style='color:#50c878;'><u>Country Similarities</u></b><br>
-                        <span style="color: black">Identify locations with similar food loss and waste.</span></div>  
-                    <div><b style='color:#50c878;'><u>Food Similarities</u></b><br>
-                    <span style="color: black">Identify foods that have similar rates of food loss/waste.</span></div>
+                    <div><b style='color:#50c878;'>Countries</b><br>
+                        <span style="color: white">Search and sort the database filtering by countries.</span></div>
+                    <div><b style='color:#50c878;'>Food Groups</b><br>
+                        <span style="color: white">Search and sort the database filtering by commodities.</span></div>
+                    <div><b style='color:#50c878;'>Country Similarities</b><br>
+                        <span style="color: white">Identify locations with similar food loss and waste.</span></div>  
+                    <div><b style='color:#50c878;'>Food Similarities</b><br>
+                    <span style="color: white">Identify foods that have similar rates of food loss/waste.</span></div>
                 </div>
             </section>
         </div>""";
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-
+        
+        html = html + """
+            <div class='footer'>
+                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
+            </div>
+        """;
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage

@@ -253,12 +253,11 @@ img.top-image {
 }
 
 .item1 { 
-  grid-area: menu; 
+  grid-area: menu;
 }
 
 .item2 { 
-  grid-area: main; 
-  margin-left: -20px;
+  grid-area: main;
 }
 
 .grid-container {
@@ -394,14 +393,12 @@ tr:nth-child(even) {
   display: grid;
   grid-template-columns: repeat(4, 1fr); /* Adjust the number of columns as needed */
   justify-content: center;
-  gap: 20px;
+  padding: 50px 500px;
   text-align: center;
-  margin-top: 50px; /* Adjust this value to move the content higher */
 }
 
 .info-grid div {
   padding: 10px;
-  background-color: #e4ffeb;
   border-radius: 5px;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Optional: add a subtle shadow */
 }
