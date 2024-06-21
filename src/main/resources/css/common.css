@@ -110,6 +110,7 @@ img.top-image {
   background-repeat: no-repeat;
   background-position: center;
   height: 100%;
+  padding-top: 100px; /* Adjust this value to move the content higher */
 }
 
  /* Style the content */
@@ -156,7 +157,7 @@ img.top-image {
 
 .opening-text {
   text-align: center;
-  padding-top: 350px;
+  padding-top: 150px; /* Adjust this value to move the content higher */
   width: 50%;
   margin-right: auto;
   margin-left: auto;
@@ -164,6 +165,7 @@ img.top-image {
   font-weight: bold;
   color: white;
 }
+
 
 .filter-menu {
   justify-content: left;
@@ -390,11 +392,11 @@ tr:nth-child(even) {
 
 .info-grid {
   display: grid;
-  grid-template-columns:auto;
+  grid-template-columns: repeat(4, 1fr); /* Adjust the number of columns as needed */
   justify-content: center;
   gap: 20px;
   text-align: center;
-  margin-top: 100px;
+  margin-top: 50px; /* Adjust this value to move the content higher */
 }
 
 .info-grid div {
