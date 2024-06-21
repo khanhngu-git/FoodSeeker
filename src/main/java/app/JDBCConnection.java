@@ -610,7 +610,7 @@ public class JDBCConnection {
                 queries.add(query);
             }
             else if (!commodity.equals("") && !year.equals("")) {
-                query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + commodity + "' AND year = " + year;
+                query = "SELECT commodity, year, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + commodity + "' AND year = " + year;
                 queries.add(query);
             }
             
@@ -620,7 +620,7 @@ public class JDBCConnection {
                     queries.add(query);
                 }
                 else if (!commodity.equals("") && !year.equals("") && !allCommodities.getCommodity().equals(commodity)) {
-                    query = "SELECT commodity, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "' AND year = " + year;
+                        query = "SELECT commodity, year, AVG(loss_percentage) FROM FoodLoss WHERE commodity = '" + allCommodities.getCommodity() + "' AND year = " + year;
                     queries.add(query);
                 }
             }

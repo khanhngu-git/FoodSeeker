@@ -132,7 +132,9 @@ public class PageST3B implements Handler {
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th><th>Avg. Loss (%)</th><th>Similarity Score</th></tr>""";
+                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th>
+                        <th>Avg. Loss (%)</th><th>Similarity Score</th></tr>""";
+
                         String commodity = context.formParam("commodity_drop");
                         String year = context.formParam("year_drop");
                         String percent = context.formParam("percent_drop");
@@ -171,20 +173,22 @@ public class PageST3B implements Handler {
         if (foodLoss.size() == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
             html = html + "<h3> Please try again... </h3>";
+        } else {
+            for (FoodLoss foodData : foodLoss) {
+                if (foodData.commodity != null) {
+                    ++rank;
+                    html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>";
+                    html = html + String.format("%.2f",foodData.avg_loss) + "</td><td>";
+                    if (foodData.avg_loss < foodLoss.get(0).avg_loss) {
+                        temp = foodData.avg_loss + foodLoss.get(0).avg_loss;
+                        html = html + String.format("%.2f", ((foodData.avg_loss) / temp)) + "</td></tr>";
+                    } else {
+                        html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / foodData.avg_loss)) + "</td></tr>";
+                    }    
+                }  
+            }
         }
-        for (FoodLoss foodData : foodLoss) {
-            if (foodData.commodity != null) {
-                ++rank;
-                html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>" +
-                String.format("%.2f",foodData.avg_loss) + "</td><td>";
-                if (foodData.avg_loss < foodLoss.get(0).avg_loss) {
-                    temp = foodData.avg_loss + foodLoss.get(0).avg_loss;
-                    html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / temp)) + "</td></tr>";
-                } else {
-                    html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / foodData.avg_loss)) + "</td></tr>";
-                }    
-            }  
-        }
+        
         html = html + "</ul>";
 
         return html;
