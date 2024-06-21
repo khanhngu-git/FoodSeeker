@@ -668,6 +668,7 @@ public class JDBCConnection {
 
     public ArrayList<FoodLoss> getCountrySimilarity(String country, String year, String percent) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
+        ArrayList<Country> countries = getAllCountries();
         ArrayList<String> queries = new ArrayList<String>();
         
         Connection connection = null;
@@ -681,16 +682,46 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             String query = "";
+            if (!country.equals("") && year.equals("")) {
+                query = "SELECT country, AVG(loss_percentage) FROM FoodLoss WHERE countryname = '" + country + "'";
+                queries.add(query);
+            }
+            else if (!country.equals("") && !year.equals("")) {
+                query = "SELECT country, year, AVG(loss_percentage) FROM FoodLoss WHERE country = '" + country + "' AND year = " + year;
+                queries.add(query);
+            }
             
+            for (Country allCountries : countries) {
+                if (!country.equals("") && year.equals("") && !allCountries.getName().equals(country)) {
+                    query = "SELECT country, AVG(loss_percentage) FROM FoodLoss WHERE country = '" + allCountries.getName() + "'";
+                    queries.add(query);
+                }
+                else if (!country.equals("") && !year.equals("") && !allCountries.getName().equals(country)) {
+                        query = "SELECT country, year, AVG(loss_percentage) FROM FoodLoss WHERE country = '" + allCountries.getName() + "' AND year = " + year;
+                    queries.add(query);
+                }
+            }
 
+            String unionQuery = "";
+
+            for (int i = 0; i < queries.size(); ++i) {
+                if (i == queries.size() - 1) {
+                    unionQuery += queries.get(i) + ";";
+                } else {
+                    unionQuery += queries.get(i) + " UNION ALL ";
+                }
+            }
+            
             // Get Result
-            ResultSet results = statement.executeQuery(query);
+            ResultSet results = statement.executeQuery(unionQuery);
             
             while (results.next()) {
                 FoodLoss food = new FoodLoss();
-                food.country = results.getString("countryName");
-                food.year = results.getString("year");
-                food.loss_percentage = results.getString("loss_percentage");
+                food.country = results.getString("countryname");
+                if (!year.equals("")) {
+                    food.year = results.getString("year");
+                }
+                food.avg_loss = results.getDouble("AVG(loss_percentage)");
                 foodLoss.add(food);
             }
             // Close the statement because we are done with it
