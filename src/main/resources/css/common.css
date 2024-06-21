@@ -401,7 +401,7 @@ tr:nth-child(even) {
 
 .info-grid div {
   padding: 10px;
-  background-color: #cdf5d7;
+  background-color: #e4ffeb;
   border-radius: 5px;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Optional: add a subtle shadow */
 }
