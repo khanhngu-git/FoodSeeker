@@ -86,7 +86,7 @@ public class PageIndex implements Handler {
         <div class = "background">
             <p class="opening-text">  In """ + " " + year + ", " + country +
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
-            "<p style='color: white; text-align: center; font-size: 22px;'>" +
+            "<p style='color: white; text-align: center; font-size: 22px; padding-bottom: 70px;'>" +
             "Search food waste/loss data from <b style='color:#50c878;'>1966</b> to <b style='color:#50c878;'>2022</b></p>";
             
             html = html + """
