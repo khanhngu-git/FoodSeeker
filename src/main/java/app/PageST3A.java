@@ -101,7 +101,7 @@ public class PageST3A implements Handler {
                             </div>
                             <p class="filter-menu"> YEAR &#x25BC;</p>
                                 <div class='form-group'>
-                                    <select id='year_drop1' name='year_drop1' class='filter-drop'>
+                                    <select id='year_drop' name='year_drop' class='filter-drop'>
                                     <option> </option>""";
 
                                     for (FoodLoss year: years) {
@@ -173,7 +173,7 @@ public class PageST3A implements Handler {
             percentMin = countryLoss.get(0).avg_loss - Double.parseDouble(percent);
         }
         
-        if (countryLoss.size() == 0 || countryLoss.get(0).avg_loss == 0) {
+        if (countryLoss.size() == 0 || countryLoss.get(0).avg_loss == 0 || countryLoss.get(0).country == null) {
             html = html + "<h3> No results match the chosen filters.</h3>";
             html = html + "<h3> Please try again... </h3>";
         } else {

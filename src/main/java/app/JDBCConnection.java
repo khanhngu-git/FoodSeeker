@@ -682,7 +682,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             String query = "";
-            if (!country.equals("") && year == null) {
+            if (!country.equals("") && year.equals("")) {
                 query = "SELECT countryname, AVG(loss_percentage) FROM FoodLoss WHERE countryname = \"" + country + "\"";
                 queries.add(query);
             }
@@ -692,12 +692,12 @@ public class JDBCConnection {
             }
             
             for (Country allCountries : countries) {
-                if (!country.equals("") && year == null && !allCountries.getName().equals(country)) {
+                if (!country.equals("") && year.equals("") && !allCountries.getName().equals(country)) {
                     query = "SELECT countryname, AVG(loss_percentage) FROM FoodLoss WHERE countryname = \"" + allCountries.getName() + "\"";
                     queries.add(query);
                 }
-                else if (!country.equals("") && year != null && !allCountries.getName().equals(country)) {
-                        query = "SELECT countryname, year, AVG(loss_percentage) FROM FoodLoss WHERE countryname = '" + allCountries.getName() + "' AND year = " + year;
+                else if (!country.equals("") && !year.equals("") && !allCountries.getName().equals(country)) {
+                    query = "SELECT countryname, year, AVG(loss_percentage) FROM FoodLoss WHERE countryname = \"" + allCountries.getName() + "\" AND year = " + year;
                     queries.add(query);
                 }
             }
@@ -711,13 +711,14 @@ public class JDBCConnection {
                     unionQuery += queries.get(i) + " UNION ALL ";
                 }
             }
+
             // Get Result
             ResultSet results = statement.executeQuery(unionQuery);
             
             while (results.next()) {
                 FoodLoss food = new FoodLoss();
                 food.country = results.getString("countryname");
-                if (year != null) {
+                if (!year.equals("")) {
                     food.year = results.getString("year");
                 }
                 food.avg_loss = results.getDouble("AVG(loss_percentage)");
