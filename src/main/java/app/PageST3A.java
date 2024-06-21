@@ -85,7 +85,7 @@ public class PageST3A implements Handler {
                 <div class="grid-container">
                     <div class="item1" style="width:550px">
                     <button onclick="location.reload()" class="filter-button-clear">Clear All</button>
-                        <form action='/page2A.html' method='post'>
+                        <form action='/page3A.html' method='post'>
                             <p class="filter-menu"><span style="color: #D2042D">* </span>COUNTRY &#x25BC;</p>
                             <div class='form-group'>
                                 <select id='country_drop' name='country_drop' class='filter-drop'>
@@ -132,14 +132,23 @@ public class PageST3A implements Handler {
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Rank</th><th>Country Name</th><th>Loss (%)</th><th>Similarity Score</th></tr>""";
-                        for (int i = 1; i <= 5; ++i) {
-                            html = html + "<td>" + i + "</td><td>Country #" + i + "</td><td>...%</td><td>...%</td></tr>";
-                        }   
+                        <table style="width:100%"><tr><th>Rank</th><th>Country</th>
+                        <th>Avg. Loss (%)</th><th>Similarity Score</th></tr>""";
+
+                        String country = context.formParam("country_drop");
+                        String year = context.formParam("year_drop");
+                        String percent = context.formParam("percent_drop");
+
+                        if (country == null && year == null && percent == null) {
+                            html = html + "<h3>Please select filters from menu...</h3>";
+                        } else {
+                            html = html + "</tr>" + outputData(country, year, percent);
+                        }
                     html = html + """
                     </div>
                 </div>
                 """;
+        
 
         // Close Content div
         html = html + "</div>";
@@ -151,6 +160,51 @@ public class PageST3A implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+    }
+
+    public String outputData(String country, String year, String percent) {
+        String html = "";
+        int indexMax, rank = 0;
+        FoodLoss temp;
+
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<FoodLoss> countryLoss = jdbc.getCountrySimilarity(country, year, percent);
+        
+        if (countryLoss.size() == 0 || countryLoss.get(0).avg_loss == 0) {
+            html = html + "<h3> No results match the chosen filters.</h3>";
+            html = html + "<h3> Please try again... </h3>";
+        } else {
+            for (FoodLoss countryData : countryLoss) {
+                if (countryData.avg_loss < countryLoss.get(0).avg_loss) {
+                    countryData.setSimilarityScore(countryData.avg_loss / countryLoss.get(0).avg_loss);
+                } else {
+                    countryData.setSimilarityScore(countryLoss.get(0).avg_loss / countryData.avg_loss);
+                } 
+            }
+            for (int i = 0; i < countryLoss.size() - 1; ++i) {
+                indexMax = i;
+                for (int j = i + 1; j < countryLoss.size(); ++j) {
+                    if (countryLoss.get(j).getSimilarityScore() > countryLoss.get(indexMax).getSimilarityScore()) {
+                      indexMax = j;
+                    }
+                }
+                temp = countryLoss.get(i);
+                countryLoss.set(i, countryLoss.get(indexMax));
+                countryLoss.set(indexMax, temp);
+            }
+            for (FoodLoss countryData : countryLoss) {
+                if (countryData.country != null) {
+                    ++rank;
+                    html = html + "<tr><td>" + rank + "</td><td>" + countryData.country + "</td><td>";
+                    html = html + String.format("%.2f",countryData.avg_loss) + "</td><td>";
+                    html = html + String.format("%.2f",countryData.similarityScore) + "</td></tr>";
+                }
+            }
+        }
+        
+        html = html + "</ul>";
+
+        return html;
     }
 
 }
