@@ -129,7 +129,7 @@ public class PageST3B implements Handler {
                     </div>
                     
                     <div class="item2">
-                        <table style="width:100%"><tr><th>Rank</th><th>Commodity</th>
+                        <table style="width:100%"><tr><th>Rank</th><th>Commodity / Food Group</th>
                         <th>Avg. Loss (%)</th><th>Similarity Score</th></tr>""";
 
                         String commodity = context.formParam("commodity_drop");
