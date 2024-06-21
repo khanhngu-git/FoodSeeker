@@ -123,10 +123,7 @@ public class PageST3B implements Handler {
                                 html = html + """
                                 </select>
                             </div>
-                            <div class="check-box">
-                                <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
-                                <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
-                            </div>
+                            <h3></h3>
                             <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
                     </div>
@@ -165,10 +162,16 @@ public class PageST3B implements Handler {
     public String outputData(String commodity, String year, String percent) {
         String html = "";
         int indexMax, rank = 0;
+        double  percentMin = 0.0, percentMax = 100.0;
         FoodLoss temp;
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year, percent);
+        ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year);
+        
+        if (!percent.isEmpty()) {
+            percentMax = foodLoss.get(0).avg_loss + Double.parseDouble(percent);
+            percentMin = foodLoss.get(0).avg_loss - Double.parseDouble(percent);
+        }
         
         if (foodLoss.size() == 0 || foodLoss.get(0).avg_loss == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
@@ -193,7 +196,7 @@ public class PageST3B implements Handler {
                 foodLoss.set(indexMax, temp);
             }
             for (FoodLoss foodData : foodLoss) {
-                if (foodData.commodity != null) {
+                if (foodData.commodity != null && foodData.avg_loss <= percentMax && foodData.avg_loss >= percentMin) {
                     ++rank;
                     html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>";
                     html = html + String.format("%.2f",foodData.avg_loss) + "</td><td>";

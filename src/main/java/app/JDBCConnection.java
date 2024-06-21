@@ -589,7 +589,7 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<FoodLoss> getFoodSimilarity(String commodity, String year, String percent) {
+    public ArrayList<FoodLoss> getFoodSimilarity(String commodity, String year) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<FoodLoss> commodities = getOrderedCommodities();
         ArrayList<String> queries = new ArrayList<String>();
@@ -666,7 +666,7 @@ public class JDBCConnection {
         return foodLoss;
     }
 
-    public ArrayList<FoodLoss> getCountrySimilarity(String country, String year, String percent) {
+    public ArrayList<FoodLoss> getCountrySimilarity(String country, String year) {
         ArrayList<FoodLoss> foodLoss = new ArrayList<FoodLoss>();
         ArrayList<Country> countries = getAllCountries();
         ArrayList<String> queries = new ArrayList<String>();

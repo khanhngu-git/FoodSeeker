@@ -113,7 +113,7 @@ public class PageST3A implements Handler {
                                 </div>
                             <p class="filter-menu">LOSS MARGIN (%) &#x25BC;</p>
                             <div class='form-group'>
-                                <select id='percent_drop1' name='percent_drop1' class='filter-drop'>
+                                <select id='percent_drop' name='percent_drop' class='filter-drop'>
                                 <option> </option>""";
 
                                 for (int i = 0; i <= 100; ++i) {
@@ -123,10 +123,7 @@ public class PageST3A implements Handler {
                                 html = html + """
                                 </select>
                             </div>
-                            <div class="check-box">
-                                <input type=checkbox id='sort_asc' name='sort_asc' value='asc'> &#x2191; Sort loss by ascending<br> 
-                                <input type=checkbox id='sort_desc' name='sort_desc' value='desc'> &#x2193; Sort loss by descending
-                            </div>
+                            <h3></h3>
                             <button class="filter-button" type="submit">Sort and Filter</button>
                         </form>
                     </div>
@@ -165,10 +162,16 @@ public class PageST3A implements Handler {
     public String outputData(String country, String year, String percent) {
         String html = "";
         int indexMax, rank = 0;
+        double  percentMin = 0.0, percentMax = 100.0;
         FoodLoss temp;
 
         JDBCConnection jdbc = new JDBCConnection();
-        ArrayList<FoodLoss> countryLoss = jdbc.getCountrySimilarity(country, year, percent);
+        ArrayList<FoodLoss> countryLoss = jdbc.getCountrySimilarity(country, year);
+
+        if (!percent.isEmpty()) {
+            percentMax = countryLoss.get(0).avg_loss + Double.parseDouble(percent);
+            percentMin = countryLoss.get(0).avg_loss - Double.parseDouble(percent);
+        }
         
         if (countryLoss.size() == 0 || countryLoss.get(0).avg_loss == 0) {
             html = html + "<h3> No results match the chosen filters.</h3>";
@@ -192,8 +195,9 @@ public class PageST3A implements Handler {
                 countryLoss.set(i, countryLoss.get(indexMax));
                 countryLoss.set(indexMax, temp);
             }
+            
             for (FoodLoss countryData : countryLoss) {
-                if (countryData.country != null) {
+                if (countryData.country != null && countryData.avg_loss <= percentMax && countryData.avg_loss >= percentMin) {
                     ++rank;
                     html = html + "<tr><td>" + rank + "</td><td>" + countryData.country + "</td><td>";
                     html = html + String.format("%.2f",countryData.avg_loss) + "</td><td>";
