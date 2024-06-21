@@ -28,7 +28,7 @@ public class PageST2A implements Handler {
 
         // Add some Head information
         html = html + "<head>" + 
-               "<title>Subtask 2.1</title>";
+               "<title>Sort by Country</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";

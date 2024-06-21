@@ -28,7 +28,7 @@ public class PageIndex implements Handler {
 
         // Add some Header information
         html = html + "<head>" + 
-               "<title>Landing Page</title>";
+               "<title>FoodSeeker</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
