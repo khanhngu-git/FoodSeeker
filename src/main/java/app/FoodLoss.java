@@ -11,7 +11,9 @@ public class FoodLoss {
     public String activity;
     public String food_supply_stage;
     public String cause_of_loss;
+
     public double avg_loss;
+    public double similarityScore;
 
     public FoodLoss() {}
 
@@ -27,6 +29,10 @@ public class FoodLoss {
         this.food_supply_stage = food_supply_stage;
         this.cause_of_loss = cause_of_loss;
         this.avg_loss = avg_loss;
+    }
+
+    public void setSimilarityScore(double similarityScore) {
+        this.similarityScore = similarityScore;
     }
 
     public String getM49Code() {
@@ -73,5 +79,8 @@ public class FoodLoss {
         return avg_loss;
     }
 
+    public double getSimilarityScore() {
+        return similarityScore;
+    }
 }
 

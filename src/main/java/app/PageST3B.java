@@ -164,8 +164,8 @@ public class PageST3B implements Handler {
 
     public String outputData(String commodity, String year, String percent) {
         String html = "";
-        int rank = 0;
-        double temp;
+        int indexMax, rank = 0;
+        FoodLoss temp;
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<FoodLoss> foodLoss = jdbc.getFoodSimilarity(commodity, year, percent);
@@ -175,17 +175,30 @@ public class PageST3B implements Handler {
             html = html + "<h3> Please try again... </h3>";
         } else {
             for (FoodLoss foodData : foodLoss) {
+                if (foodData.avg_loss < foodLoss.get(0).avg_loss) {
+                    foodData.setSimilarityScore(foodData.avg_loss / foodLoss.get(0).avg_loss);
+                } else {
+                    foodData.setSimilarityScore(foodLoss.get(0).avg_loss / foodData.avg_loss);
+                } 
+            }
+            for (int i = 0; i < foodLoss.size() - 1; ++i) {
+                indexMax = i;
+                for (int j = i + 1; j < foodLoss.size(); ++j) {
+                    if (foodLoss.get(j).getSimilarityScore() > foodLoss.get(indexMax).getSimilarityScore()) {
+                      indexMax = j;
+                    }
+                }
+                temp = foodLoss.get(i);
+                foodLoss.set(i, foodLoss.get(indexMax));
+                foodLoss.set(indexMax, temp);
+            }
+            for (FoodLoss foodData : foodLoss) {
                 if (foodData.commodity != null) {
                     ++rank;
                     html = html + "<tr><td>" + rank + "</td><td>" + foodData.commodity + "</td><td>";
                     html = html + String.format("%.2f",foodData.avg_loss) + "</td><td>";
-                    if (foodData.avg_loss < foodLoss.get(0).avg_loss) {
-                        temp = foodData.avg_loss + foodLoss.get(0).avg_loss;
-                        html = html + String.format("%.2f", ((foodData.avg_loss) / temp)) + "</td></tr>";
-                    } else {
-                        html = html + String.format("%.2f", ((foodLoss.get(0).avg_loss) / foodData.avg_loss)) + "</td></tr>";
-                    }    
-                }  
+                    html = html + String.format("%.2f",foodData.similarityScore) + "</td></tr>";
+                }
             }
         }
         
