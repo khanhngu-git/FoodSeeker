@@ -425,9 +425,9 @@ public class JDBCConnection {
         return personaList;
     }
 
-    public ArrayList<Personas> getPersonaImage() {
+    public ArrayList<String> getPersonaImage() {
         // Create the ArrayList of personaImage objects to return
-        ArrayList<Personas> personaImage = new ArrayList<Personas>();
+        ArrayList<String> personaImage = new ArrayList<String>();
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -448,9 +448,8 @@ public class JDBCConnection {
 
             // Process all of the results
             while (results.next()) {
-                Personas persona = new Personas();
-                persona.imageURL = results.getString("Image");
-                personaImage.add(persona);
+                String imageURL = results.getString("Image");
+                personaImage.add(imageURL);
             }
 
             // Close the statement because we are done with it

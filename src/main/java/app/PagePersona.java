@@ -76,6 +76,9 @@ public class PagePersona implements Handler {
 
         JDBCConnection jdbc = new JDBCConnection();
         ArrayList<Personas> personaList = jdbc.getPersonas();
+        ArrayList<String> personaImages = jdbc.getPersonaImage();
+
+        System.out.println(personaImages);
 
         html = html + """
                 <h1 style="padding-left:60px;">Meet our Personas!</h1>
@@ -99,6 +102,7 @@ public class PagePersona implements Handler {
 
         html = html + """
         <div class="persona">
+            <div>
             <h2>Persona One: Emma Roberts</h2>
             <h3>Background:</h3>
                 <ul> 
@@ -130,7 +134,12 @@ public class PagePersona implements Handler {
                 <li>Proficient knowledge in technology-based applications.</li>
                 <li>Very determined and focus oriented.</li>
                 </ul>
+            </div>""";
+
+            html = html + "<img src='" + personaImages.get(0) + "'>";
             
+            html = html + """
+            <div>
             <h2>Persona Two: Serina Mae Wyn</h2>
             <h3>Background:</h3>
                 <ul> 
@@ -163,7 +172,12 @@ public class PagePersona implements Handler {
                 <li>Likes to socialise and go out to eat with friends weekly.</li>
                 <li>Doesn't have much knowledge about how certain foods should be stored to reduce spoilage.</li>
                 </ul>
+            <div>""";
+
+            html = html + "<img src='" + personaImages.get(1) + "'>";
             
+            html = html + """
+            <div>
             <h2>Persona Three: Muhammad Ganteng</h2>
             <h3>Background:</h3>
                 <ul> 
@@ -193,17 +207,20 @@ public class PagePersona implements Handler {
                 <li>Enjoys having a night out at the end of a work week.</li>
                 <li>Socially plays soccer with some work mates on the weekends.</li>
                 </ul>
+            <div>""";
             
-                </div>
-            </div>
-                """; /* 
+            html = html + "<img src='" + personaImages.get(2) + "'>";
+            
+        html = html + """
+        </div>
+            """;
+
         // Footer
         html = html + """
             <div class="footer">
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
-        */
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
