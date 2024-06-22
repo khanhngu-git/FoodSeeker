@@ -3,8 +3,10 @@ package app;
 public class Personas {
 
    private int personaID;
-
    private String name;
+   public String imageURL;
+
+   public Personas() {}
 
    public Personas(int personaID, String name) {
       this.personaID = personaID;
@@ -12,10 +14,14 @@ public class Personas {
    }
 
    public int getPersonaID() {
-      return this.personaID;
+      return personaID;
    }
 
    public String getPersonaName() {
-      return this.name;
+      return name;
+   }
+
+   public String getPersonaImage() {
+      return imageURL;
    }
 }

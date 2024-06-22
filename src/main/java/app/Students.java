@@ -12,10 +12,10 @@ public class Students {
    }
 
    public String getStudentName() {
-      return this.studentName;
+      return studentName;
    }
 
    public String getStudentNo() {
-      return this.studentNo;
+      return studentNo;
    }
 }
