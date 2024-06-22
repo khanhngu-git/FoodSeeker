@@ -103,7 +103,11 @@ public class PagePersona implements Handler {
         html = html + """
         <div class="persona">
             <div>
-            <h2>Persona One: Emma Roberts</h2>
+            <h2>Persona One: Emma Roberts</h2>""";
+
+            html = html + "<img src='" + personaImages.get(0) + "'>";
+            
+            html = html + """
             <h3>Background:</h3>
                 <ul> 
                 <li>Raised in Rural Canada.</li>
@@ -134,13 +138,13 @@ public class PagePersona implements Handler {
                 <li>Proficient knowledge in technology-based applications.</li>
                 <li>Very determined and focus oriented.</li>
                 </ul>
-            </div>""";
+            </div>
+            <div>
+            <h2>Persona Two: Serina Mae Wyn</h2>""";
 
-            html = html + "<img src='" + personaImages.get(0) + "'>";
+            html = html + "<img src='" + personaImages.get(1) + "'>";
             
             html = html + """
-            <div>
-            <h2>Persona Two: Serina Mae Wyn</h2>
             <h3>Background:</h3>
                 <ul> 
                 <li>Born in Manila, Philippines</li>
@@ -172,13 +176,13 @@ public class PagePersona implements Handler {
                 <li>Likes to socialise and go out to eat with friends weekly.</li>
                 <li>Doesn't have much knowledge about how certain foods should be stored to reduce spoilage.</li>
                 </ul>
-            <div>""";
-
-            html = html + "<img src='" + personaImages.get(1) + "'>";
+            <div>
+            <div>
+            <h2>Persona Three: Muhammad Ganteng</h2>""";
+            
+            html = html + "<img src='" + personaImages.get(2) + "'>";
             
             html = html + """
-            <div>
-            <h2>Persona Three: Muhammad Ganteng</h2>
             <h3>Background:</h3>
                 <ul> 
                 <li>Born in Jakarta, Indonesia</li>
@@ -207,24 +211,12 @@ public class PagePersona implements Handler {
                 <li>Enjoys having a night out at the end of a work week.</li>
                 <li>Socially plays soccer with some work mates on the weekends.</li>
                 </ul>
-            <div>""";
-            
-            html = html + "<img src='" + personaImages.get(2) + "'>";
-            
-        html = html + """
+            <div>
         </div>
             """;
 
-        // Footer
-        html = html + """
-            <div class="footer">
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
-
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
-        
 
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
