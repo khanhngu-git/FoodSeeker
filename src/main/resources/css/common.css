@@ -109,8 +109,10 @@ img.top-image {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  height: 100%;
-  padding-top: 100px; /* Adjust this value to move the content higher */
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
  /* Style the content */
@@ -231,9 +233,10 @@ img.top-image {
 .footer {
   background-color: #cccccc;
   padding: 10px;
-  position: static;
-  bottom: 0;
   text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
 }
 
 .page-button {
@@ -389,25 +392,48 @@ tr:nth-child(even) {
   background-color: #ddd;
 }
 
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  flex: 1; /* Take up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  padding-top: 50px; /* Add some padding to move content higher */
+}
+
+.info-section {
+  padding: 20px; /* Adjust padding as needed */
+}
+
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Adjust the number of columns as needed */
+  grid-template-columns: repeat(4, 1fr); /* Four equal columns */
+  gap: 20px; /* Space between items */
   justify-content: center;
-  padding: 50px 500px;
   text-align: center;
 }
 
 .info-grid div {
-  padding: 10px;
+  padding: 20px;
+  background-color: rgba(127, 123, 123, 0.5); /* Optional: Background color for better visibility */
   border-radius: 5px;
 }
 
 .info-grid div b {
   font-size: 18px;
-  color: #333;
+  color: #50c878; /* Adjust color as needed */
 }
 
 .info-grid div span {
   font-size: 14px;
-  color: #555;
+  color: white; /* Adjust color as needed */
 }

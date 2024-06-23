@@ -83,7 +83,8 @@ public class PageIndex implements Handler {
         }
         // Add HTML for the page content
         html = html + """
-        <div class = "background">
+    <div class='background'>
+        <div class="content-wrapper">
             <p class="opening-text">  In """ + " " + year + ", " + country +
             " had the highest loss rate in " + commodity + " at "  + lossPercentage + "%</p>" +
             "<p style='color: white; text-align: center; font-size: 22px; padding-bottom: 70px;'>" +
@@ -102,7 +103,8 @@ public class PageIndex implements Handler {
                     <span style="color: white">Identify foods that have similar rates of food loss/waste.</span></div>
                 </div>
             </section>
-        </div>""";
+        </div>
+    </div>""";
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
