@@ -152,7 +152,7 @@ public class PageST2A implements Handler {
                                         <input type='radio' id='sort_desc' name='sort' value='desc'> &#x2193; Sort loss by descending
                                     </div>
                                 </div>
-                            <p class="filter-menu"> ACTIVITY / SUPPLY / LOSS &#x25BC;</p>
+                            <p class="filter-menu"> SHOW ACTIVITY / SUPPLY / LOSS &#x25BC;</p>
                                 <div class='form-group'>
                                     <div class="check-box">
                                         <input type='checkbox' id='activity' name='activity' value='1'> Activity <br> 
