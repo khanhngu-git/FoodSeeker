@@ -126,7 +126,7 @@ public class PageMission implements Handler {
         // Footer
         html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
+                <p>Team_123_COSC2803_Apr24 | Nicole Anne Tabije (s4084214) & Khanh Nguyen (s4090097)</p>
             </div>
         """;
 

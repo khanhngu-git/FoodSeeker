@@ -72,7 +72,7 @@ public class PageST3B implements Handler {
         html = html + """
             <div class='header'>
                 <h1>FIND SIMILAR FOOD GROUPS BASED ON FOOD LOSS PERCENTAGE</h1>
-                <h2>Indentify foods that have similar rates of food loss/waste.</h2>
+                <h2>Identify foods that have similar rates of food loss/waste.</h2>
             </div>
         """;
         
