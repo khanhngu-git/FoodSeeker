@@ -87,11 +87,13 @@ public class PagePersona implements Handler {
         html = html + """
                 <div class="grid-container">
                     <div class="item1">
-                    <table style="width:200%""text-align: center;"><tr><th>Persona Unique IDs</th><th>Persona Names</th>
+                    <div style="overflow-x:auto;">
+                    <table style="width:100%; text-align: center; table-layout: fixed;">
+                        <tr><th>Persona Unique IDs</th><th>Persona Names</th><th>Persona Age</th><th>Persona Occupation</th></tr>
                     """;
 
                     for (Personas personaData : personaList) {
-                        html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td></tr>";
+                        html = html + "<tr><td>" + personaData.getPersonaID() + "</td><td>" + personaData.getPersonaName() + "</td><td>" + personaData.getAge() + "</td><td>" + personaData.getOccupation() + "</td></tr>";
                     }
          html = html + """
                                 </table>

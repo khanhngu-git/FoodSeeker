@@ -386,7 +386,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT * FROM Personas;";
+            String query = "SELECT * FROM Personas NATURAL JOIN PersonaAttributes;";
             
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -396,9 +396,11 @@ public class JDBCConnection {
                 // Lookup the columns we need
                 int personaID     = results.getInt("personaID");
                 String name  = results.getString("Name");
+                int age     = results.getInt("Age");
+                String occupation  = results.getString("Occupation");
 
                 // Create a Country Object
-                Personas persona = new Personas(personaID, name);
+                Personas persona = new Personas(personaID, name, age, occupation);
 
                 // Add the Country object to the array
                 personaList.add(persona);
